@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کتاب النکاح — خلافی مسائل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --ink:#0F141C;
+  --ink-2:#161E29;
+  --ink-3:#1D2733;
+  --folio:#F1E7D2;
+  --folio-2:#E7D8B4;
+  --folio-ink:#241C10;
+  --gold:#C4A052;
+  --gold-bright:#E2C078;
+  --vermillion:#B4502F;
+  --vermillion-soft:#D97A57;
+  --malachite:#3F7D5C;
+  --malachite-soft:#63A583;
+  --violet:#7C6FA6;
+  --amber:#C77B3E;
+  --mist:#9FB0C3;
+  --mist-dim:#63728A;
+  --line:rgba(196,160,82,0.22);
+  --shadow:0 20px 60px -20px rgba(0,0,0,.6);
+  --font-nastaliq:'Noto Nastaliq Urdu', serif;
+  --font-naskh:'Noto Naskh Arabic', serif;
+  --font-ui:'IBM Plex Sans', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--ink);color:var(--mist);font-family:var(--font-nastaliq);}
+body{
+  min-height:100vh;
+  background:var(--ink);
+  overflow-x:hidden;
+}
+::selection{background:var(--gold);color:var(--ink);}
+
+/* ---------- ambient glow environment ---------- */
+.ambient-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.orb-wrap{position:absolute;inset:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(95px);mix-blend-mode:screen;will-change:transform;transition:background 1.8s ease, opacity 1.8s ease;}
+.orb-a{width:560px;height:560px;top:-16%;left:-10%;background:var(--theme-a, var(--gold));opacity:.24;animation:driftA 28s ease-in-out infinite;}
+.orb-b{width:480px;height:480px;bottom:-18%;right:-8%;background:var(--theme-b, var(--malachite));opacity:.20;animation:driftB 34s ease-in-out infinite;}
+.orb-c{width:420px;height:420px;top:36%;right:10%;background:var(--theme-c, var(--vermillion));opacity:.15;animation:driftC 24s ease-in-out infinite;}
+.orb-d{width:380px;height:380px;bottom:16%;left:6%;background:var(--theme-d, var(--violet));opacity:.15;animation:driftD 31s ease-in-out infinite;}
+@keyframes driftA{
+  0%,100%{transform:translate(0,0) scale(1); border-radius:50%;}
+  33%{transform:translate(50px,70px) scale(1.16); border-radius:42% 58% 65% 35%/45% 45% 55% 55%;}
+  66%{transform:translate(-25px,35px) scale(0.92); border-radius:60% 40% 30% 70%/55% 60% 40% 45%;}
+}
+@keyframes driftB{
+  0%,100%{transform:translate(0,0) scale(1); border-radius:50%;}
+  40%{transform:translate(-55px,-45px) scale(0.9); border-radius:55% 45% 40% 60%/40% 55% 45% 60%;}
+  75%{transform:translate(20px,-25px) scale(1.1); border-radius:35% 65% 60% 40%/55% 40% 60% 45%;}
+}
+@keyframes driftC{
+  0%,100%{transform:translate(0,0) scale(1); border-radius:50%;}
+  50%{transform:translate(-35px,55px) scale(1.14); border-radius:48% 52% 38% 62%/60% 42% 58% 40%;}
+}
+@keyframes driftD{
+  0%,100%{transform:translate(0,0) scale(1); border-radius:50%;}
+  45%{transform:translate(40px,-50px) scale(1.08); border-radius:55% 45% 55% 45%/35% 60% 40% 65%;}
+}
+.grain{position:absolute;inset:-20%;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
+@media (prefers-reduced-motion: reduce){ .orb{animation:none !important;} }
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+
+#app{max-width:1180px;margin:0 auto;padding:0 24px 120px;position:relative;z-index:1;}
+#app.leaving{opacity:0;transform:translateY(8px);transition:opacity .28s ease, transform .28s ease;}
+#app.entering{opacity:0;transform:translateY(10px);}
+#app.entered{opacity:1;transform:translateY(0);transition:opacity .5s ease, transform .5s ease;}
+
+/* ---------- split text reveal ---------- */
+.split-reveal .wrd{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1);}
+.split-reveal.revealed .wrd{opacity:1;transform:translateY(0);}
+
+/* ---------- HERO ---------- */
+.hero{padding:96px 0 48px;text-align:center;position:relative;}
+.hero-emblem{width:64px;height:64px;margin:0 auto 20px;opacity:.9;}
+.eyebrow{font-family:var(--font-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px;}
+.hero h1{font-family:var(--font-nastaliq);font-weight:700;font-size:clamp(46px,8vw,84px);color:var(--folio);margin:0 0 22px;line-height:1.35;}
+.hero-sub{max-width:640px;margin:0 auto 40px;font-family:var(--font-nastaliq);font-size:19px;line-height:2.1;color:var(--mist);}
+.hero-stats{display:flex;gap:56px;justify-content:center;font-family:var(--font-ui);}
+.stat{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.stat .num{font-family:var(--font-mono);font-size:28px;color:var(--gold-bright);font-weight:500;}
+.stat .label{font-size:12px;color:var(--mist-dim);font-family:var(--font-nastaliq);}
+
+/* ---------- chapter nav ---------- */
+.chapter-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:36px 0 56px;border-bottom:1px solid var(--line);margin-bottom:48px;}
+.chip{background:var(--ink-2);border:1px solid var(--line);color:var(--mist);padding:9px 18px;border-radius:100px;font-family:var(--font-nastaliq);font-size:14.5px;transition:all .25s ease;}
+.chip:hover{border-color:var(--gold);color:var(--gold-bright);transform:translateY(-1px);}
+
+/* ---------- chapters / folio grid ---------- */
+.chapter{margin-bottom:64px;scroll-margin-top:40px;}
+.chapter-title{font-family:var(--font-ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist-dim);margin:0 0 20px;padding-inline-start:2px;display:flex;align-items:center;gap:10px;}
+.chapter-title::after{content:'';flex:1;height:1px;background:var(--line);}
+.folio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.folio{
+  background:linear-gradient(160deg,var(--folio),var(--folio-2));
+  color:var(--folio-ink);border-radius:6px;padding:20px 20px 18px;
+  cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset, var(--shadow);
+  opacity:0;transform:translateY(22px);
+  transition:opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
+  border:1px solid rgba(0,0,0,.06);
+  min-height:168px;display:flex;flex-direction:column;
+}
+.folio.visible{opacity:1;transform:translateY(0);}
+.folio:hover{transform:translateY(-4px);box-shadow:0 26px 50px -18px rgba(0,0,0,.65);}
+.folio-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.folio-num{font-family:var(--font-mono);font-size:11px;color:rgba(36,28,16,.45);}
+.folio-glyph{width:20px;height:20px;opacity:.7;}
+.folio-title{font-family:var(--font-nastaliq);font-size:18px;line-height:1.7;flex:1;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.folio-foot{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-ui);font-size:11px;color:rgba(36,28,16,.55);}
+.folio-tag{background:rgba(36,28,16,.08);padding:3px 9px;border-radius:100px;}
+
+.site-footer{text-align:center;padding:60px 0 20px;font-family:var(--font-nastaliq);font-size:14px;color:var(--mist-dim);}
+
+/* ---------- theme-group deck carousel (shuffled-card stack) ---------- */
+.theme-group{margin-bottom:88px;scroll-margin-top:40px;}
+.tg-head{text-align:center;margin-bottom:6px;}
+.tg-title{font-family:var(--font-nastaliq);font-weight:700;font-size:27px;color:var(--folio);margin:0 0 10px;}
+.tg-desc{font-family:var(--font-nastaliq);font-size:15px;line-height:1.9;color:var(--mist-dim);margin:0 0 34px;max-width:520px;margin-left:auto;margin-right:auto;}
+.deck{display:flex;flex-direction:column;align-items:center;}
+.deck-stage{position:relative;width:100%;max-width:640px;height:220px;margin-bottom:26px;}
+.deck-card{
+  position:absolute;top:0;left:50%;width:260px;height:180px;margin-inline-start:-130px;
+  background:linear-gradient(160deg,var(--folio),var(--folio-2));
+  color:var(--folio-ink);border-radius:8px;padding:18px 20px 16px;
+  box-shadow:0 22px 46px -16px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.5) inset;
+  border:1px solid rgba(0,0,0,.06);
+  cursor:pointer;display:flex;flex-direction:column;
+  transform-origin:50% 130%;
+  transition:transform .55s cubic-bezier(.22,.85,.25,1), opacity .45s ease, box-shadow .3s ease;
+  opacity:0;transform:translate(0,30px) scale(.55) rotate(0deg);
+  z-index:1;
+}
+.deck-card:hover{box-shadow:0 30px 56px -16px rgba(0,0,0,.7);}
+.deck-card .folio-title{font-size:17px;}
+.deck-controls{display:flex;align-items:center;gap:22px;}
+.deck-arrow{width:38px;height:38px;border-radius:50%;background:var(--ink-2);border:1px solid var(--line);color:var(--mist);display:flex;align-items:center;justify-content:center;transition:all .2s ease;}
+.deck-arrow:hover{border-color:var(--gold);color:var(--gold-bright);}
+.deck-counter{font-family:var(--font-mono);font-size:12px;color:var(--mist-dim);min-width:56px;text-align:center;}
+@media (max-width:760px){
+  .deck-card{width:208px;height:172px;margin-inline-start:-104px;padding:15px 17px 14px;}
+  .deck-stage{height:206px;}
+}
+
+/* ---------- ENTRY SCENE ---------- */
+.scene-header{padding:56px 0 8px;}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--mist);padding:8px 16px;border-radius:100px;font-family:var(--font-ui);font-size:13px;margin-bottom:28px;transition:all .2s ease;}
+.back-btn:hover{border-color:var(--gold);color:var(--gold-bright);}
+.scene-crumb{font-family:var(--font-ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.scene-title{font-family:var(--font-nastaliq);font-weight:700;font-size:clamp(28px,4.2vw,44px);color:var(--folio);line-height:1.6;margin:0 0 8px;}
+.scene-progress{font-family:var(--font-mono);font-size:12px;color:var(--mist-dim);margin-bottom:40px;}
+
+.block{margin:44px 0;}
+.block-label{font-family:var(--font-ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist-dim);margin:0 0 16px;display:flex;align-items:center;gap:10px;}
+.block-label::before{content:'';width:14px;height:1px;background:var(--gold);}
+
+.paragraph{font-family:var(--font-nastaliq);font-size:19px;line-height:2.15;color:var(--mist);max-width:760px;}
+.paragraph.dim{color:var(--mist-dim);font-size:17px;}
+
+.consensus-banner{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg, rgba(63,125,92,.16), rgba(63,125,92,.05));border:1px solid rgba(63,125,92,.35);border-radius:10px;padding:20px 24px;}
+.consensus-banner .seal{width:34px;height:34px;flex-shrink:0;color:var(--malachite-soft);}
+.consensus-banner p{margin:0;font-family:var(--font-nastaliq);font-size:18px;line-height:1.9;color:#CFE7DA;}
+.consensus-banner .tag{font-family:var(--font-ui);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--malachite-soft);display:block;margin-bottom:4px;}
+
+/* ---------- position column chart (bar-chart style) ---------- */
+.col-chart{max-width:720px;}
+.col-topic{display:flex;align-items:flex-start;gap:12px;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.col-topic .ct-tag{flex-shrink:0;font-family:var(--font-ui);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:3px;}
+.col-topic p{margin:0;font-family:var(--font-nastaliq);font-size:17px;line-height:1.9;color:var(--folio);}
+.col-track{display:flex;align-items:flex-end;gap:18px;height:210px;position:relative;overflow-x:auto;padding:8px 4px 0;}
+.col-baseline{position:absolute;left:4px;right:4px;bottom:64px;height:1px;background:var(--line);}
+.col-bar{flex:1 0 auto;width:108px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;}
+.col-fill-wrap{width:100%;max-width:88px;height:100%;display:flex;align-items:flex-end;justify-content:center;}
+.col-fill{position:relative;width:100%;height:0;border-radius:10px 10px 4px 4px;
+  background:linear-gradient(180deg, rgba(255,255,255,.22), transparent 45%), var(--accent);
+  box-shadow:0 0 26px -6px var(--accent);
+  transition:height .85s cubic-bezier(.16,.9,.2,1);}
+.col-bar.grown .col-fill{height:var(--target-h, 100%);}
+.col-unranked .col-fill{background:linear-gradient(180deg, rgba(255,255,255,.15), transparent 45%), var(--mist-dim);box-shadow:none;border:1px dashed rgba(159,176,195,.5);}
+.col-note{display:block;font-family:var(--font-ui);font-size:10.5px;color:var(--mist-dim);margin-top:3px;}
+.col-cap{position:absolute;top:-7px;left:50%;transform:translateX(-50%) scale(0);width:14px;height:14px;border-radius:50%;
+  background:var(--ink);border:2.5px solid var(--accent);
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1) .5s;}
+.col-bar.grown .col-cap{transform:translateX(-50%) scale(1);}
+.col-name{margin-top:14px;font-family:var(--font-nastaliq);font-size:14px;line-height:1.6;color:var(--folio);text-align:center;padding:0 2px;}
+.col-bar:hover .col-fill{filter:brightness(1.18);}
+@media (max-width:760px){ .col-bar{width:90px;} .col-fill-wrap{max-width:72px;} }
+
+/* ---------- carousel ---------- */
+.carousel{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 24px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;}
+.carousel::-webkit-scrollbar{height:6px;}
+.carousel::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;}
+.pcard{
+  scroll-snap-align:start;flex:0 0 300px;background:var(--ink-2);border:1px solid var(--line);
+  border-inline-start:3px solid var(--accent, var(--gold));
+  border-radius:10px;padding:22px 22px 20px;
+  opacity:0;transform:translateY(18px) scale(.97);
+  transition:opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
+}
+.pcard.in{opacity:1;transform:translateY(0) scale(1);}
+.pcard.pulse{box-shadow:0 0 0 2px var(--accent, var(--gold));}
+.pcard-holder{display:block;font-family:var(--font-ui);font-size:12px;letter-spacing:.06em;color:var(--accent,var(--gold-bright));margin-bottom:10px;font-weight:600;}
+.pcard-view{font-family:var(--font-nastaliq);font-size:17px;line-height:1.95;color:var(--folio);margin:0;}
+.pcard-detail{font-family:var(--font-nastaliq);font-size:14.5px;line-height:1.9;color:var(--mist-dim);margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);}
+
+/* single position */
+.single-card{background:var(--ink-2);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:10px;padding:22px 24px;max-width:640px;}
+
+/* ---------- spectrum ---------- */
+.spectrum-block{max-width:760px;}
+.spectrum-axis{position:relative;height:6px;border-radius:6px;margin:92px 6px 20px;}
+.spectrum-bar{position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,var(--vermillion),var(--gold) 50%,var(--malachite));transform-origin:center;transform:scaleX(0);transition:transform .85s cubic-bezier(.22,.85,.2,1);}
+.spectrum-bar.grown{transform:scaleX(1);}
+.spectrum-caption{display:flex;justify-content:space-between;font-family:var(--font-ui);font-size:11.5px;color:var(--mist-dim);margin-top:2px;direction:ltr;}
+.spectrum-marker{position:absolute;top:50%;transform:translate(50%,-50%);}
+.spectrum-marker .dot{width:14px;height:14px;border-radius:50%;background:var(--ink);border:2.5px solid var(--gold-bright);margin:0 auto;opacity:0;transition:opacity .5s ease, transform .55s cubic-bezier(.34,1.56,.64,1);transform:scale(.15);}
+.spectrum-marker.in .dot{opacity:1;transform:translateY(0) scale(1);}
+.spectrum-marker .mlabel{position:absolute;top:-40px;inset-inline-end:50%;transform:translateX(50%);white-space:nowrap;font-family:var(--font-nastaliq);font-size:13.5px;color:var(--folio);background:var(--ink-2);border:1px solid var(--line);padding:4px 10px;border-radius:6px;opacity:0;transition:opacity .5s ease .1s;z-index:2;}
+.spectrum-marker.tier-1 .mlabel{top:-72px;}
+.spectrum-marker.tier-1::before{content:'';position:absolute;top:-32px;right:50%;width:1px;height:26px;background:var(--line);}
+.spectrum-marker.in .mlabel{opacity:1;}
+.spectrum-marker .mpop{visibility:hidden;opacity:0;position:absolute;top:24px;inset-inline-start:50%;transform:translateX(-50%) translateY(-4px);width:200px;background:var(--folio);color:var(--folio-ink);font-family:var(--font-nastaliq);font-size:13.5px;line-height:1.85;padding:12px 14px;border-radius:8px;box-shadow:var(--shadow);z-index:6;text-align:center;transition:opacity .2s ease, transform .2s ease;}
+.spectrum-marker .mpop .plabel{display:block;font-family:var(--font-ui);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--vermillion);margin-bottom:6px;}
+.spectrum-marker .dot:hover ~ .mpop, .spectrum-marker .dot:focus ~ .mpop{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* bar chart */
+.barchart{display:flex;align-items:flex-end;gap:28px;max-width:640px;height:180px;padding-top:20px;}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;height:100%;justify-content:flex-end;}
+.bar-fill{width:100%;max-width:56px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold-bright),var(--gold));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);}
+.bar-val{font-family:var(--font-mono);font-size:12px;color:var(--gold-bright);}
+.bar-label{font-family:var(--font-nastaliq);font-size:13.5px;color:var(--mist);text-align:center;}
+
+/* ---------- table ---------- */
+.table-title{font-family:var(--font-nastaliq);font-size:17px;color:var(--folio);margin:0 0 16px;}
+.gtable{width:100%;border-collapse:separate;border-spacing:0;background:var(--ink-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.gtable th{font-family:var(--font-ui);font-size:12px;letter-spacing:.03em;color:var(--gold-bright);background:var(--ink-3);padding:14px 12px;text-align:center;border-bottom:1px solid var(--line);}
+.gtable th:first-child{text-align:start;}
+.gtable td{padding:14px 12px;text-align:center;border-bottom:1px solid var(--line);font-family:var(--font-nastaliq);font-size:15px;color:var(--mist);position:relative;}
+.gtable td:first-child{text-align:start;color:var(--folio);font-weight:600;}
+.gtable tr:last-child td{border-bottom:none;}
+.gtable tr:hover td{background:rgba(196,160,82,.05);}
+.mark-yes,.mark-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;}
+.mark-yes{background:rgba(63,125,92,.18);color:var(--malachite-soft);}
+.mark-no{background:rgba(180,80,47,.16);color:var(--vermillion-soft);}
+.cell-empty{color:var(--mist-dim);opacity:.35;}
+.cell-note-flag{position:absolute;top:4px;inset-inline-end:4px;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.7;}
+.cell-tooltip{visibility:hidden;opacity:0;position:absolute;bottom:100%;right:50%;transform:translateX(50%) translateY(-6px);background:var(--folio);color:var(--folio-ink);font-family:var(--font-nastaliq);font-size:13px;line-height:1.7;padding:10px 14px;border-radius:8px;width:220px;z-index:5;transition:opacity .2s ease, transform .2s ease;box-shadow:var(--shadow);text-align:center;}
+td:hover .cell-tooltip{visibility:visible;opacity:1;transform:translateX(50%) translateY(-2px);}
+.table-notes{margin-top:16px;display:flex;flex-direction:column;gap:8px;}
+.table-notes p{font-family:var(--font-nastaliq);font-size:14.5px;color:var(--mist-dim);line-height:1.9;margin:0;padding-inline-start:14px;border-inline-start:2px solid var(--line);}
+
+/* ---------- sticky debate ---------- */
+.debate-wrap{display:flex;gap:40px;direction:ltr;align-items:flex-start;}
+.debate-sticky{flex:0 0 300px;position:sticky;top:32px;direction:rtl;}
+.debate-eyebrow{display:block;font-family:var(--font-ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.debate-proof{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:22px;min-height:120px;}
+.proof-arabic{font-family:var(--font-naskh);font-size:18px;line-height:2.2;color:var(--gold-bright);margin:0;transition:opacity .3s ease;}
+.proof-meta{display:block;margin-top:12px;font-family:var(--font-ui);font-size:11px;color:var(--mist-dim);}
+.debate-scroll{flex:1;min-width:0;direction:rtl;display:flex;flex-direction:column;gap:36px;}
+.debate-block{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:22px 24px;opacity:.4;transition:opacity .4s ease, border-color .4s ease;}
+.debate-block.active{opacity:1;border-color:var(--line);}
+.debate-num{display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--gold);background:rgba(196,160,82,.1);padding:3px 10px;border-radius:100px;margin-bottom:14px;}
+.debate-sub{margin:14px 0 0;}
+.debate-sub-label{display:block;font-family:var(--font-ui);font-size:11px;color:var(--mist-dim);margin-bottom:6px;}
+.debate-sub-text{font-family:var(--font-nastaliq);font-size:16px;line-height:2;color:var(--mist);margin:0;}
+.reason-text{font-family:var(--font-nastaliq);font-size:17.5px;line-height:2.15;color:var(--mist);margin:0;}
+
+/* hover discovery proof span */
+.daleel{position:relative;display:inline;border-bottom:1px dotted var(--gold);cursor:help;transition:color .2s ease;}
+.daleel:hover{color:var(--gold-bright);}
+.daleel-pop{position:absolute;bottom:calc(100% + 10px);right:0;background:var(--folio);color:var(--folio-ink);border-radius:10px;padding:14px 16px;width:260px;box-shadow:var(--shadow);font-family:var(--font-nastaliq);font-size:14px;line-height:1.85;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .22s ease, transform .22s ease;z-index:8;}
+.daleel:hover .daleel-pop, .daleel:focus .daleel-pop{opacity:1;visibility:visible;transform:translateY(0);}
+.daleel-pop .plabel{display:block;font-family:var(--font-ui);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--vermillion);margin-bottom:6px;}
+
+/* evidence simple panel */
+.evidence-panel{display:flex;flex-direction:column;gap:14px;}
+.evidence-item{background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;}
+.evidence-item .etype{display:inline-block;font-family:var(--font-ui);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.evidence-item p{margin:0;font-family:var(--font-naskh);font-size:17px;line-height:2.1;color:var(--gold-bright);}
+
+/* narrative list */
+.nlist{position:relative;padding-inline-start:38px;}
+.nlist::before{content:'';position:absolute;top:6px;bottom:6px;inset-inline-start:11px;width:1.5px;background:var(--line);}
+.nitem{position:relative;padding:0 0 30px;opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
+.nitem.in{opacity:1;transform:translateY(0);}
+.nitem::before{content:attr(data-n);position:absolute;inset-inline-start:-38px;top:-2px;width:24px;height:24px;border-radius:50%;background:var(--ink-2);border:1.5px solid var(--gold);color:var(--gold-bright);font-family:var(--font-mono);font-size:11px;display:flex;align-items:center;justify-content:center;}
+.nitem p{margin:0 0 6px;font-family:var(--font-nastaliq);font-size:17px;line-height:2;color:var(--mist);}
+.nitem .mane{display:inline-block;font-family:var(--font-nastaliq);font-size:14px;color:var(--gold-bright);background:rgba(196,160,82,.1);padding:3px 12px;border-radius:100px;}
+
+/* plain list */
+.plist{display:flex;flex-wrap:wrap;gap:10px;}
+.pitem{display:flex;align-items:center;gap:10px;background:var(--ink-2);border:1px solid var(--line);border-radius:100px;padding:9px 16px 9px 10px;}
+.pitem .badge{font-family:var(--font-ui);font-size:10px;letter-spacing:.04em;padding:3px 10px;border-radius:100px;}
+.badge.agree{background:rgba(63,125,92,.18);color:var(--malachite-soft);}
+.badge.differ{background:rgba(180,80,47,.16);color:var(--vermillion-soft);}
+.pitem span.lbl{font-family:var(--font-nastaliq);font-size:15px;color:var(--folio);}
+
+/* definition */
+.def-term{font-family:var(--font-nastaliq);font-weight:700;font-size:40px;color:var(--gold-bright);margin:0 0 30px;}
+.def-steps{position:relative;padding-inline-start:34px;}
+.def-steps::before{content:'';position:absolute;top:4px;bottom:4px;inset-inline-start:9px;width:1.5px;background:var(--line);}
+.def-step{position:relative;padding:0 0 28px;opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
+.def-step.in{opacity:1;transform:translateY(0);}
+.def-step::before{content:'';position:absolute;inset-inline-start:-34px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--gold);}
+.def-kind{display:block;font-family:var(--font-ui);font-size:12px;color:var(--gold);margin-bottom:8px;}
+.def-meaning{font-family:var(--font-nastaliq);font-size:19px;line-height:2;color:var(--folio);margin:0 0 6px;}
+.def-example{font-family:var(--font-naskh);font-size:15.5px;color:var(--mist-dim);margin:0;}
+
+/* verdict / example / addendum */
+.verdict-card{background:linear-gradient(135deg, rgba(196,160,82,.12), rgba(196,160,82,.03));border:1px solid rgba(196,160,82,.4);border-radius:12px;padding:24px 26px;max-width:760px;}
+.verdict-card .vtag{display:flex;align-items:center;gap:8px;font-family:var(--font-ui);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.verdict-card p{margin:0 0 10px;font-family:var(--font-nastaliq);font-size:17px;line-height:2;color:var(--folio);}
+.verdict-card p:last-child{margin-bottom:0;}
+
+.followup-card{background:var(--ink-2);border:1px solid var(--violet);border-radius:12px;padding:24px 26px;max-width:760px;display:flex;flex-direction:column;gap:14px;}
+
+.example-block{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:24px 26px;max-width:760px;}
+.example-scenario{font-family:var(--font-nastaliq);font-size:17.5px;line-height:2.1;color:var(--folio);margin:0 0 18px;font-style:normal;}
+.example-answers{display:flex;flex-direction:column;gap:12px;}
+.eanswer{border-inline-start:3px solid var(--violet);padding:4px 16px;}
+.eanswer .eholder{display:block;font-family:var(--font-ui);font-size:12px;color:var(--violet);margin-bottom:4px;}
+.eanswer p{margin:0;font-family:var(--font-nastaliq);font-size:15.5px;line-height:1.9;color:var(--mist);}
+
+.footnote{max-width:700px;font-family:var(--font-nastaliq);font-style:normal;font-size:14.5px;line-height:1.95;color:var(--mist-dim);border-inline-start:2px solid var(--line);padding-inline-start:16px;}
+.addendum{display:flex;flex-direction:column;gap:10px;max-width:760px;}
+.addendum p{margin:0;font-family:var(--font-nastaliq);font-size:16px;line-height:2;color:var(--mist);}
+.addendum p::before{content:'◆ ';color:var(--gold);font-size:10px;}
+
+/* scene nav */
+.scene-nav{display:flex;justify-content:space-between;gap:16px;margin-top:80px;padding-top:28px;border-top:1px solid var(--line);}
+.nav-btn{display:flex;flex-direction:column;gap:4px;background:none;border:none;color:var(--mist);max-width:45%;text-align:start;}
+.nav-btn:last-child{text-align:end;align-items:flex-end;}
+.nav-btn .navlabel{font-family:var(--font-ui);font-size:11px;color:var(--mist-dim);}
+.nav-btn .navtitle{font-family:var(--font-nastaliq);font-size:16px;color:var(--folio);line-height:1.7;transition:color .2s ease;}
+.nav-btn:hover .navtitle{color:var(--gold-bright);}
+
+@media (max-width:760px){
+  .debate-wrap{flex-direction:column;}
+  .debate-sticky{position:relative;top:0;flex:none;width:100%;}
+  .hero-stats{gap:32px;}
+  .folio-grid{grid-template-columns:1fr;}
+  .barchart{gap:14px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important; animation-duration:.01ms !important;}
+}
+</style>
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true">
+  <div class="orb-wrap"><div class="orb orb-a"></div></div>
+  <div class="orb-wrap"><div class="orb orb-b"></div></div>
+  <div class="orb-wrap"><div class="orb orb-c"></div></div>
+  <div class="orb-wrap"><div class="orb orb-d"></div></div>
+  <div class="grain"></div>
+</div>
+<script type="application/json" id="dataset-json">
+{
+  "book_title": "خلافی مسائل: کتاب النکاح",
+  "topic": "فقہ المقارن - نکاح",
+  "note": "یہ ڈیٹا صرف صارف کے فراہم کردہ نوٹس پر مبنی ہے۔ مرجع کتاب ہے، غلطی کا امکان موجود ہے۔",
+  "entries": [
+    {
+      "id": "nikah-001",
+      "section": "حکمِ نکاح",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "نکاح کا ابتدائی شرعی حکم کیا ہے؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "جمہور علماء",
+          "view": "مستحب ہے"
+        },
+        {
+          "holder": "مالکیہ",
+          "view": "حالات کے مطابق حکم لگے گا۔ دیکھا جائے گا کہ وہ خود پر گناہ کا کتنا خوف کھاتا ہے۔"
+        },
+        {
+          "holder": "ظاہریہ",
+          "view": "واجب ہے"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "quran",
+          "text": "فَانكِحُوا مَا طَابَ لَكُم مِّنَ النِّسَاءِ..."
+        },
+        {
+          "type": "hadith",
+          "text": "تناكحو فاني مكاثر بكم الامم"
+        }
+      ],
+      "reason_for_difference": "ظاہریہ نے (فانكحوا) (تناكحوا) جو کہ امر ہے اس کو وجوب پر محمول کیا۔ جمہور نے ان دونوں صیغوں کو ندب یعنی مستحب سمجھا ہے۔ مالکیہ (متاخرین) نے مصالحِ مرسلہ کا استعمال کیا ہے، جس میں حکم مصلحت کے ساتھ بدلتا ہے۔",
+      "detail_positions": [
+        "لہذا اگر نکاح نہ کرے اور گناہ میں پڑنے کا خوف ہے اور نکاح کے تقاضے برقرار اترتا ہے تب واجب ہے۔",
+        "اگر خواہش ہے مگر گناہ میں پڑنے کا خطرہ نہیں ہے تب مستحب ہے۔",
+        "اگر نکاح کے لائق ہے لیکن خواہش بھی نہیں اور گناہ کا خوف بھی نہیں تب مباح ہے۔",
+        "اگر نکاح کے لائق نہیں ہے اور خوف کھاتا ہے کہ اپنی بیوی کے حقوق ادا نہ کرپائیگا تب مکروہ ہے، مثلا عزوب۔",
+        "اگر نکاح سے مقصود کوئی حرام کام کرنا ہو تب حرام ہوگا، مثلا ظلم۔"
+      ],
+      "table": {
+        "title": "شادی سے مقصود حکم (مالکیہ متاخرین کی تفصیل)",
+        "columns": [
+          "حکم",
+          "نکاح کا تقاضی (رجولیت، نفقہ)",
+          "گناہ کا خوف",
+          "خواہش",
+          "مقصد حرام"
+        ],
+        "rows": [
+          {
+            "label": "واجب",
+            "values": [
+              "✓",
+              "✓",
+              "✓",
+              "✗"
+            ]
+          },
+          {
+            "label": "مستحب",
+            "values": [
+              "✓",
+              "✗",
+              "✓",
+              "✗"
+            ]
+          },
+          {
+            "label": "مباح",
+            "values": [
+              "✓",
+              "✗",
+              "✗",
+              "✗"
+            ]
+          },
+          {
+            "label": "مکروہ",
+            "values": [
+              "✗",
+              null,
+              null,
+              null
+            ],
+            "note": "یہ حکم صرف 'نکاح کے تقاضی' کے فقدان پر مبنی ایک آزاد شرط ہے: اگر مرد میں رجولیت/طاقت نہ ہو (مثلاً نامردی وغیرہ)، تو نکاح مکروہ ہوگا، کیونکہ بیوی کو بھی خواہش ہوگی جو پوری نہ ہو سکے گی۔ باقی خانے (گناہ کا خوف، خواہش) اس مخصوص حکم سے غیر متعلق ہیں، اس لیے جان بوجھ کر خالی ہیں — یہ گمشدہ ڈیٹا نہیں۔"
+          },
+          {
+            "label": "حرام",
+            "values": [
+              null,
+              null,
+              null,
+              "✓"
+            ],
+            "note": "یہ حکم صرف 'مقصدِ حرام' پر مبنی ایک آزاد شرط ہے: اگر نکاح کا مقصد ہی کوئی حرام کام انجام دینا ہو (مثلاً ظلم)، تو باقی شرائط (تقاضی، خوف، خواہش) دیکھنے کی ضرورت نہیں — نکاح اسی ایک وجہ سے حرام ہوگا۔ باقی خانے جان بوجھ کر خالی ہیں — یہ گمشدہ ڈیٹا نہیں۔"
+          }
+        ]
+      },
+      "notes": null
+    },
+    {
+      "id": "nikah-002",
+      "section": "تعریفات",
+      "type": "definition",
+      "content_type": "definition",
+      "term": "النکاح",
+      "meanings": [
+        {
+          "kind": "لغوی (پہلا معنی)",
+          "meaning": "الضم والتداخل",
+          "example": "نكح المطر الأرض — بارش زمین میں داخل ہو گئی۔"
+        },
+        {
+          "kind": "لغوی (دوسرا معنی)",
+          "meaning": "وطی",
+          "example": "وَلَا تَنكِحُوا مَا نَكَحَ آبَاؤُكُم"
+        },
+        {
+          "kind": "اصطلاحی (تیسرا معنی)",
+          "meaning": "(عقد النکاح) گویا شرعی امور کی پابندی کرکے نکاح کرنا یا کسی عورت کو اپنے عقد میں لے لینا۔",
+          "example": null
+        }
+      ]
+    },
+    {
+      "id": "nikah-003",
+      "section": "خطبۃ نکاح",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "خطبۃ نکاح (نکاح سے پہلے کا خطبہ) کا حکم کیا ہے؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "جمہور",
+          "view": "مستحب"
+        },
+        {
+          "holder": "ظاہریہ",
+          "view": "واجب"
+        }
+      ],
+      "evidence": [],
+      "reason_for_difference": "اللہ کے نبی ﷺ نے یہ عمل کیا ہے۔ سوال یہ ہے کہ کیا ان کا فعل واجب پر محمول ہوگا یا مندوب پر۔ جمہور: اللہ کے نبی کے فعل کو دیکھا جائے گا کہ عبادت کے باب میں سے ہے یا نہیں، اگر ہے تو جب تک وجوب کی دلیل نہیں ملتی مستحب ہے۔ ظاہریہ: اللہ کے نبی کا عمل وجوب پر دلالت کرتا ہے۔",
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-004",
+      "section": "خطبۃ نکاح",
+      "type": "ruling",
+      "content_type": "consensus",
+      "proposition": "خطبۃ علی الخطبۃ (پیغام پر پیغام دینا) کا حکم کیا ہے؟",
+      "consensus": "جائز نہیں ہے، اجماع کے ساتھ۔",
+      "positions": [],
+      "evidence": [
+        {
+          "type": "hadith",
+          "text": "لا يخطب أحدكم على خطبة أخيه"
+        }
+      ],
+      "reason_for_difference": null,
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-005",
+      "section": "خطبۃ نکاح",
+      "type": "table",
+      "content_type": "table_comparison",
+      "proposition": "کیا خطبہ علی خطبہ سے نکاح فاسد ہوگا؟",
+      "scenario": "یعنی جمیل نے ایک لڑکی کو پیغام دیا، پھر فیضان نے دیا۔ لڑکی نے فیضان کا پیغام قبول کر لیا، شادی ہو گئی۔ فیضان نے جمیل کے پیغام کے باوجود اس لڑکی کو پیغام دیا۔ ایک حرام کام کیا۔ لہذا اس کا نکاح فاسد ہے؟",
+      "table": {
+        "columns": [
+          "رائے",
+          "فسخ ہوگا مطلقاً",
+          "نہیں ہوگا",
+          "اس صورت میں ہوگا"
+        ],
+        "rows": [
+          {
+            "label": "داؤد ظاہری",
+            "values": [
+              "✓",
+              null,
+              null
+            ]
+          },
+          {
+            "label": "شافعی",
+            "values": [
+              null,
+              "✓",
+              null
+            ]
+          },
+          {
+            "label": "ابو حنیفہ",
+            "values": [
+              null,
+              "✓",
+              null
+            ]
+          },
+          {
+            "label": "مالک",
+            "values": [
+              null,
+              null,
+              "دخول نہیں ہوا تو فسخ، اور ہوچکا ہے تو فسخ نہیں ہوگا"
+            ]
+          },
+          {
+            "label": "ابن القاسم",
+            "values": [
+              null,
+              null,
+              "اگر صالح مرد کا نکاح ہے تو فسخ نہیں ہوگا، اور اگر غیر صالح کا نکاح ہوا ہے خطبہ پر خطبہ دیکر تو فسخ ہوگا۔"
+            ]
+          }
+        ]
+      },
+      "notes": "ابن القاسم امام مالک کے مصری شاگرد ہیں۔",
+      "followup": {
+        "label": "یہ فسخ کن حالات میں ہوگا؟",
+        "question": "خطبہ علی خطبہ کی بنیاد پر ہوا نکاح، کن حالات میں فسخ کیا جا سکتا ہے؟",
+        "answer": "جب بات شروع ہو جائے اور دونوں فریق ایک دوسرے کی جانب مائل ہوں۔",
+        "evidence": [
+          {
+            "type": "hadith_narrative",
+            "text": "فاطمہ بنت قیس رضی اللہ عنہا کے پاس دو پیغام آیا تھا۔ چونکہ بات آگے نہیں بڑھی تھی، اللہ کے نبی ﷺ نے اسامہ کا پیغام دیا [ولكن إنكحي أسامة] اور پھر ان کا اسامہ سے نکاح ہو گیا۔"
+          }
+        ]
+      },
+      "evidence": []
+    },
+    {
+      "id": "nikah-006",
+      "section": "رشتہ اور نظر",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "رشتہ لگتے وقت عورت کو دیکھنے کا حکم کیا ہے؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "ایک جماعت",
+          "view": "دیکھنا جائز نہیں ہے۔"
+        },
+        {
+          "holder": "مالکیہ",
+          "view": "صرف دونوں ہتھیلیاں اور چہرہ دیکھ سکتا ہے۔"
+        },
+        {
+          "holder": "حنفیہ",
+          "view": "صرف دونوں پاؤں، ہتھیلیاں، اور چہرہ دیکھ سکتا ہے۔"
+        },
+        {
+          "holder": "ظاہریہ",
+          "view": "دونوں شرمگاہ کے علاوہ سب کچھ دیکھ سکتا ہے۔"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "hadith",
+          "text": "فالعينان زناهما النظر",
+          "used_by": "جن لوگوں نے دیکھنا مطلقاً حرام مانا"
+        },
+        {
+          "type": "hadith",
+          "text": "اذا خطب أحدكم المرأة فان استطاع ان ينظر الي ما يدعوه الي نكاحها فليفعل",
+          "used_by": "جن لوگوں نے دیکھنے کی اجازت دی"
+        },
+        {
+          "type": "quran",
+          "text": "ولا يبدين زينتهن الا ما ظهر منها",
+          "used_by": "حنفیہ اور مالکیہ"
+        }
+      ],
+      "reason_for_difference": "جنہوں نے مطلقاً حرام مانا انہوں نے حدیث [فالعينان زناهما النظر] سے دلیل پکڑی — یہ بتاتی ہے کہ غیر محرم کو نہیں دیکھ سکتے، چاہے وہ کوئی بھی ہو۔ جنہوں نے دیکھنے کی اجازت دی ان کی دلیل [اذا خطب أحدكم المرأة...] ہے۔ ظاہریہ نے دیکھنا مطلق سمجھا اس لیے شرمگاہ کے علاوہ سب کچھ دیکھنا جائز سمجھا۔ حنفیہ اور مالکیہ نے دیکھنے کی تقیید آیت کے ظاہر سے کی: مالکیہ کے نزدیک 'ظاہر' سے مراد دونوں ہتھیلی اور چہرہ ہے، لہذا مخطوبہ کو اتنا ہی دیکھینگے۔ حنفیہ کے نزدیک 'ظاہر' سے مراد چہرہ، دونوں ہتھیلی، دونوں پیر ہیں، لہذا اتنا دیکھ سکتے ہیں۔",
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-007",
+      "section": "استئذان و ولایت",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "استئذان (نکاح کی اجازت) کس طرح لی جائے گی — باکرہ اور ثیبہ کے لیے؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "جمہور",
+          "view": "مردوں اور ثیبہ کی اجازت بولنے سے ہوگی۔ باکرہ کی اجازت سکوت (خاموشی) سے ہوگی۔ انکار ہمیشہ بول کر ہوگا۔"
+        },
+        {
+          "holder": "شوافع",
+          "view": "اگر ولی اب اور جد نہیں ہے تو بول کر باکرہ کی اجازت ہوگی۔"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "hadith",
+          "text": "الأَيِّمُ أَحَقُّ بِنَفْسِهَا مِنْ وَلِيِّهَا، وَالْبِكْرُ تُسْتَأْمَرُ فِي نَفْسِهَا وَإِذْنُهَا صُمَاتُهَا",
+          "note": "اس کا چپ رہنا اجازت ہے"
+        }
+      ],
+      "reason_for_difference": null,
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-008",
+      "section": "استئذان و ولایت",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "نکاح کی اجازت دیتے وقت کون سا صیغہ (لفظ) بولا جائے گا؟",
+      "consensus": "اجماع ہے کہ تزویج / نکاح دونوں صیغوں سے نکاح ہوگا۔",
+      "positions": [
+        {
+          "holder": "شافعی",
+          "view": "صرف نکاح / تزویج کے الفاظ کے ذریعہ شادی ہوگی۔"
+        },
+        {
+          "holder": "مالک / ابو حنیفہ",
+          "view": "ہبۃ / صدقۃ / بیع کے صیغے سے بھی ہو جائے گی۔"
+        }
+      ],
+      "evidence": [],
+      "reason_for_difference": "شوافع کے مطابق: نکاح ایک عقد ہے جس میں کوئی معاملہ طے پانا ہے، جیسے خرید و بیع، جس میں نیت کے ساتھ اس معاملہ کے لئے خاص لفظ کا بھی استعمال کریں گے، جیسے بیچنے کے لئے 'بیع' کا لفظ استعمال ہوتا ہے، دینے کا (اعطاء)/(منح) وغیرہ۔ مالکیہ و احناف کے مطابق: یہ ایسا عقد ہے جس میں نیت کافی ہے۔ اصلی لفظ سے ملتا جلتا کوئی لفظ بھی چل جائے گا — 'وہب' میں بھی تحفہ حوالہ کرنا ہے اور 'تزویج' میں بھی بیوی سونپنی ہے، اس لئے نکاح لفظ 'ہبۃ' سے چلے گا۔",
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-009",
+      "section": "اذنِ نکاح و اجبار",
+      "type": "table",
+      "content_type": "table_comparison",
+      "proposition": "نکاح میں کس کے رضا کا اعتبار ہوگا؟",
+      "table": {
+        "columns": [
+          "فرد",
+          "ذمہ دار",
+          "اجبار (کس کے نزدیک جائز)",
+          "رضا معتبر (کس کے نزدیک لازم)",
+          "وجہِ اختلاف / وضاحت"
+        ],
+        "rows": [
+          {
+            "label": "آزاد / بالغ",
+            "values": [
+              "کوئی بھی ہو",
+              "✗",
+              "✓",
+              "اس مسئلہ میں اختلاف نہیں ہے"
+            ]
+          },
+          {
+            "label": "غلام",
+            "values": [
+              "سید/آقا",
+              "مالک/ابو حنیفہ",
+              "شافعی",
+              "اگر نکاح مالک کا حق ہے تو وہ زبردستی کرا سکتا ہے، پوچھنے کی ضرورت نہیں غلام سے، اگر نہیں تو نہیں کراسکتا۔"
+            ]
+          },
+          {
+            "label": "محجور",
+            "values": [
+              "وصی",
+              "مالک",
+              "کوئی نہیں",
+              "اگر نکاح مصلحت ہے تو وصی پر ضروری ہے کہ محجور کی مصلحت دیکھتے ہوئے زبردستی کرادے، اور اگر نکاح مصلحت نہیں ہے تو جبراً نہیں کراسکتا۔"
+            ]
+          },
+          {
+            "label": "بچہ",
+            "values": [
+              "باپ / دادا",
+              "✓",
+              "✗",
+              "اتفاق ہے: کرا سکتا ہے"
+            ]
+          },
+          {
+            "label": "بچہ",
+            "values": [
+              "وصی",
+              "مالک",
+              null,
+              "وصی بھی باپ کی طرح ہے، وہ بھی باپ کی طرح جبراً کرا سکتا ہے۔"
+            ]
+          },
+          {
+            "label": "بچہ",
+            "values": [
+              "ولی",
+              "ابو حنیفہ",
+              null,
+              "ہر ولی باپ کی طرح ہے، جبراً کرا سکتا ہے، لیکن بڑا ہو کر بچہ شادی توڑ سکتا ہے۔"
+            ]
+          },
+          {
+            "label": "بچہ",
+            "values": [
+              "اب / جد کے علاوہ",
+              "شافعی",
+              null,
+              "باپ دادا کی طرح کوئی نہیں، اس پر کوئی جبر نہیں کرسکتا۔"
+            ]
+          }
+        ]
+      },
+      "notes_list": [
+        "اگر نکاح مالک کا ہے تو غلام کی جبراً شادی کرا سکتا ہے، اور اگر اس کا حق نہیں تو نہیں کراسکتا۔",
+        "اگر نکاح مصلحت ہے: تو ولی مجبور ہے کہ محجور کے فائدے میں جو ہو اس کی مصلحت کا کرے۔ اور اگر نکاح صرف لذت کے لیے ہے تو محجور کو حسبِ خواہش چھوڑ دیا جائے گا۔",
+        "باپ/جد کے علاوہ کوئی نکاح کرے: شافعی کو منظور نہیں، مالکیہ کے نزدیک وصی کو اور حنفیہ کے نزدیک ولی کو حق ہے۔ حنفیہ بڑے ہونے پر (بچے کو) اختیار دیتے ہیں۔"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "nikah-010",
+      "section": "باکرہ و ثیبہ کی اجازت",
+      "type": "ruling",
+      "content_type": "consensus",
+      "proposition": "ثیبہ بالغہ کی رضا نکاح میں کیسی ہے؟",
+      "consensus": "تمام فقہاء کے نزدیک ان کی رضا معتبر اور مقبول ہے۔ ان کی رضا کے بغیر نکاح نہیں ہو سکتا۔",
+      "positions": [],
+      "evidence": [
+        {
+          "type": "hadith",
+          "text": "الثَّيِّبُ تُعْرِبُ عَنْ نَفْسِهَا",
+          "translation": "ثیبہ اپنے مافی الضمیر کا خود اظہار کرے گی"
+        }
+      ],
+      "reason_for_difference": null,
+      "table": null,
+      "notes": "نوٹ: اس کے خلاف صرف حسن بصری کا ایک شاذ قول ملتا ہے۔"
+    },
+    {
+      "id": "nikah-011",
+      "section": "باکرہ و ثیبہ کی اجازت",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "باکرہ بالغہ کو اس کی رضا کے بغیر نکاح پر مجبور کیا جا سکتا ہے یا نہیں؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "شافعی و ابن ابی لیلیٰ",
+          "view": "صرف باپ (یا دادا) نکاح پر مجبور کر سکتا ہے۔"
+        },
+        {
+          "holder": "ابو حنیفہ / ثوری / اوزاعی",
+          "view": "اس کی رضا کے بغیر نکاح نہیں ہو سکتا۔"
+        },
+        {
+          "holder": "مالکیہ",
+          "view": "صرف باپ یا وصیِ باپ مجبور کر سکتا ہے؛ البتہ اگر وہ عمر میں بہت بڑی ہو جائے تو اس کی رضا ضروری ہو گی۔"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "hadith",
+          "text": "لَا تُنْكَحُ اليتيمة حَتَّى تُسْتَأْمَرَ"
+        },
+        {
+          "type": "hadith",
+          "text": "تُسْتَأْمَرُ اليتيمة فِي نَفْسِهَا"
+        }
+      ],
+      "reason_for_difference": "حدیث میں یتیمہ کا ذکر ہے (یعنی یتیمہ کا نکاح پوچھ کر کیا جائے گا)۔ شوافع و مالکیہ: حدیث میں یتیم لڑکی ہے جس کا باپ انتقال کر چکا ہو (جس کی شادی کے لیے اذن چاہیے)، الٹا یہ ہوا کہ جس کا باپ زندہ ہو وہ اپنی بیٹی کی زبردستی شادی کرا سکتا ہے۔ حنفیہ: [وَالْبِكْرُ تُسْتَأْمَرُ] عمومی حکم ہے، یعنی ہر باکرہ سے اجازت لینا ضروری ہے چاہے وہ یتیم ہو یا باپ والی ہو۔ حنفیہ کے نزدیک عمومِ لفظ پر عمل کرنا شوافع کے قیاس/استصحاب کے مقابلے میں زیادہ قوی ہے۔",
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-012",
+      "section": "باکرہ و ثیبہ کی اجازت",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "ثیبہ نابالغہ کو باپ زبردستی نکاح پر مجبور کر سکتا ہے یا نہیں؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "مالک اور ابو حنیفہ",
+          "view": "باپ زبردستی نکاح کرا سکتا ہے۔"
+        },
+        {
+          "holder": "شافعی",
+          "view": "زبردستی نکاح نہیں کرا سکتا۔"
+        },
+        {
+          "holder": "اشہب (متاخرین مالکیہ)",
+          "view": "جب تک بالغ نہ ہو، باپ زبردستی کرا سکتا ہے۔"
+        },
+        {
+          "holder": "سحنون (متاخرین مالکیہ)",
+          "view": "بالغ ہونے کے بعد بھی زبردستی کرا سکتا ہے۔"
+        },
+        {
+          "holder": "ابو تمام (متاخرین مالکیہ)",
+          "view": "کبھی بھی زبردستی نہیں کرا سکتا۔"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "hadith",
+          "text": "الثيب أحق بنفسها من وليها",
+          "translation": "ثیب اپنے معاملے میں اپنے ولی سے زیادہ حقدار ہے"
+        },
+        {
+          "type": "hadith",
+          "text": "لا تنكح الأيم حتى تستأمر",
+          "translation": "جب تک مشورہ نہ لیا جائے ثیب کی شادی نہ کرائی جائے"
+        }
+      ],
+      "reason_for_difference": "جن لوگوں نے ثیبہ (غیر باکرہ) نابالغہ پر جبر کرنا جائز نہیں سمجھا، وہ کہتے ہیں: چاہے وہ نابالغ ہو لیکن ثیبہ ہے، اور مذکورہ احادیث میں ثیب چاہے بالغ ہو یا نابالغ کا فرق نہیں کیا گیا۔ امام مالک اور امام ابو حنیفہ رحمہما اللہ نے اس بچی کے ثیبہ ہونے کا نہیں بلکہ نابالغ ہونے کا اعتبار کیا۔",
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-013",
+      "section": "باکرہ و ثیبہ کی اجازت",
+      "type": "clarification",
+      "content_type": "summary",
+      "proposition": "مدارِ اجبار کیا ہے — 'بچپن (نابالغی)' یا 'باکرہ ہونا'؟ (تجزیہ)",
+      "background": "یہ مسئلہ متفق علیہ ہے کہ ثیبہ بالغہ سے اجازت لینی ہے، زبردستی اس کی شادی نہیں کرا سکتے۔ سوال یہ ہے: کیا ثیبہ بالغہ کی رضامندی ضروری ہے اس کے ثیبہ ہونے کی وجہ سے، یا بالغہ ہونے کی وجہ سے؟",
+      "positions": [
+        {
+          "holder": "حنفیہ",
+          "view": "اگر اجبار کا مدار 'بچپن' پر ہے تو بالغہ باکرہ سے اجازت لینا ہوگی۔"
+        },
+        {
+          "holder": "شافعی",
+          "view": "اگر اجبار کا مدار 'باکرہ ہونے' پر ہے تو بالغہ باکرہ پر جبر ہوگا اور نابالغہ ثیبہ سے اجازت لینی ہوگی۔"
+        },
+        {
+          "holder": "مالکیہ",
+          "view": "صرف ثیبہ بالغہ پر اجبار نہیں ہے: اگر باکرہ ہے لیکن ثیبہ نہیں، اس پر بھی اجبار ہے، اور اگر ثیبہ ہے لیکن بالغہ نہیں، اس پر بھی ہے۔"
+        }
+      ],
+      "evidence": [],
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-014",
+      "section": "ثیوبت",
+      "type": "definition",
+      "content_type": "disagreement",
+      "proposition": "عورت کو 'ثیبہ' کب مانا جائے گا؟",
+      "positions": [
+        {
+          "holder": "مالکیہ اور ابو حنیفہ",
+          "view": "جائز طریقے سے نکاح ہوا ہو یا لونڈی رہی ہو (شرعی نکاح کا اعتبار)۔"
+        },
+        {
+          "holder": "شافعی",
+          "view": "صرف مجامعت (ہم بستری) ہو جائے، بس (لغوی معنی کا اعتبار کیا)۔"
+        }
+      ],
+      "evidence": [],
+      "reason_for_difference": null,
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-015",
+      "section": "باکرہ و ثیبہ کی اجازت",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "صغیرہ باکرہ کو باپ کے علاوہ اور کوئی نکاح پر مجبور کر سکتا ہے؟",
+      "background": "اصل: صغیرہ باکرہ کو باپ مجبور کر سکتا ہے شادی کے لیے — اس پر عائشہ رضی اللہ عنہا کی مثال سے استدلال کیا جاتا ہے۔",
+      "evidence": [
+        {
+          "type": "hadith",
+          "text": "ان رسول الله صلى الله عليه وسلم تزوج عائشة رضي الله عنها بنت ست او سبع وبنى بها بنت تسع بانكاح ابي بكر أبيها رضي الله عنه",
+          "translation": "عائشہ رضی اللہ عنہا کی شادی ان کے والد نے چھ / سات برس میں کر دی تھی اور رخصتی نو سال کی عمر میں ہوئی۔"
+        }
+      ],
+      "positions": [
+        {
+          "holder": "شوافع",
+          "view": "صرف باپ / دادا کر سکتے ہیں۔"
+        },
+        {
+          "holder": "مالکیہ",
+          "view": "باپ، یا وہ شخص جسے باپ وصیت کر جائے (اگر رشتہ طے ہو چکا ہو)، الا یہ کہ بچی پر خطرہ ہو تو وصی بنا رشتہ طے ہوئے بھی مجبور کرسکتا ہے۔"
+        },
+        {
+          "holder": "حنفیہ",
+          "view": "کوئی بھی ولی کر سکتا ہے مگر بڑے ہونے پر اس بچی کو اختیارات حاصل ہوں گے (خیارِ بلوغ سے نکاح توڑنے کا)۔"
+        }
+      ],
+      "reason_for_difference": "جب صغیرہ باکرہ کو باپ مجبور کر سکتا ہے تو جو اس کے مشابہ ہیں وہ بھی کر سکتے ہیں۔ لہذا امام شافعی نے باپ کے ساتھ دادا کو ملا دیا، حنفیہ نے تمام اولیاء کو اس میں ملا دیا، اور مالکیہ نے باپ کے ساتھ کسی اور کو شامل نہیں کیا الا یہ کہ رشتہ پکا ہو یا کوئی خطرہ نہ ہو۔",
+      "objection_and_response": {
+        "hanafiyyah_dalil": "[وَإِنْ خِفْتُمْ أَلَّا تُقْسِطُوا فِي الْيَتَامَىٰ فَانكِحُوا...] — اور یتیمہ غیر بالغہ کو کہتے ہیں، گویا اس کا ولی بنا اجازت شادی کرا سکتا ہے۔",
+        "radd": "یتیمہ سے مراد نابالغہ ہونا ضروری نہیں۔ دلیل (حدیث کی روشنی میں): [تستأمر اليتيمة] یعنی یتیموں سے مشورہ لینا ہے، تو یہاں یتیمہ سے مراد بالغہ ہے۔"
+      },
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-016",
+      "section": "شرطِ ولی",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "کیا ولی (ولایت) نکاح میں شرطِ صحت ہے یا نہیں؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "مالک اور شافعی",
+          "view": "شرطِ صحت ہے، اس کے بغیر نکاح قائم نہیں ہوتا۔"
+        },
+        {
+          "holder": "داؤد ظاہری",
+          "view": "باکرہ کے لیے شرط ہے، ثیبہ کے لیے نہیں ہے۔"
+        },
+        {
+          "holder": "ابو حنیفہ",
+          "view": "شرط نہیں ہے۔ اگر بالغہ عورت بغیر ولی کی اجازت کے خود شادی کر لے تو نکاح ہو جائے گا۔"
+        },
+        {
+          "holder": "ابن القاسم",
+          "view": "سنت ہے۔ دلیل: امام مالک کے دیگر فیصلے، مثلاً زوجین کے درمیان بغیر ولی کے میراث کی تقسیم جائز ہے لہذا نکاح بھی جائز ہے۔"
+        }
+      ],
+      "reason_for_difference": "آیات و احادیث کا ولی کے شرطِ صحت ہونے اور نہ ہونے دونوں کا احتمال رکھنا، یا اس باب میں احادیث کی صحت میں فقہاء کا اختلاف۔",
+      "evidence_debate": [
+        {
+          "dalil_number": 1,
+          "text": "[وَإِذَا طَلَّقْتُمُ النِّسَاءَ... فَلَا تَعْضُلُوهُنَّ أَن يَنكِحْنَ أَزْوَاجَهُنَّ]",
+          "side": "مالکیہ کی دلیل، حنفیہ کا جواب",
+          "shawafi_maliki_reading": "اس میں ولی کو خطاب ہے کہ وہ رکاوٹ نہ بنے۔ اگر بغیر ولی کے شادی ممکن ہوتی تو ولی کے روکنے (عضل) کا سوال ہی پیدا نہ ہوتا۔",
+          "hanafi_response": "یہاں عورت کے رشتے داروں کو رکاوٹ بننے سے روکا گیا ہے تاکہ ایک یا دو طلاق کے بعد اگر وہ شوہر کے پاس لوٹنا چاہے تو لوٹ سکے؛ اس کا مطلب یہ نہیں کہ ولی کی اجازت شرط ہے، بلکہ یہ خود شوافع اور مالکیہ کے خلاف دلیل ہے کہ ولی عورت کے آزادانہ فیصلے میں بے جا دخل اندازی نہ کرے۔"
+        },
+        {
+          "dalil_number": 2,
+          "text": "[وَلَا تُنكِحُوا الْمُشْرِكِينَ حَتَّىٰ يُؤْمِنُوا]",
+          "side": "مالکیہ کی دلیل، حنفیہ کا جواب",
+          "shawafi_maliki_reading": "اس آیت میں اولیاء کو حکم دیا گیا ہے کہ وہ نکاح کروائیں، جس سے معلوم ہوا کہ نکاح کرانا ولی کا حق ہے۔",
+          "hanafi_response": "یہ عمومی خطاب تمام مسلمانوں یا اولو الامر کو ہے۔ جو اس سے صرف 'ولی' مراد لیتے ہیں وہ اس کی خاص دلیل لائیں۔ اگر اس سے مراد ولی ہی مان لیں، تب بھی یہ واضح نہیں ہوتا کہ ولی کی اجازت شرطِ لازمی ہے۔ اصل میں یہ آیت مشرکین و مشرکات سے نکاح کی ممانعت کے لیے ہے، ولی کو شرط بنانے کے لیے نہیں۔"
+        },
+        {
+          "dalil_number": 3,
+          "text": "عن عائشة رضي الله عنها قالت: قال رسول الله صلى الله عليه وسلم: أيما امرأة نكحت بغير إذن وليها فنكاحها باطل، ثلاث مرات",
+          "side": "مالکیہ کی دلیل، حنفیہ کا جواب",
+          "shawafi_maliki_reading": "یہ واضح اور صریح دلیل ہے کہ ولی کے اذن کے بغیر نکاح باطل ہے۔",
+          "hanafi_response": "یہ حدیث ضعیف ہے؛ علاوہ ازیں امام زہری اور خود حضرت عائشہ رضی اللہ عنہا کا اپنا عمل اور فتویٰ اس کے مخالف رہا ہے۔"
+        },
+        {
+          "dalil_number": 4,
+          "text": "لا نكاح إلا بولي وشاهدي عدل",
+          "side": "مالکیہ کی دلیل، حنفیہ کا جواب",
+          "shawafi_maliki_reading": "اس حدیث سے واضح معلوم ہوتا ہے کہ ولی کے بغیر نکاح منعقد نہیں ہوتا۔",
+          "hanafi_response": "یہ حدیث موقوف ہے (یعنی صحابی کا اپنا قول ہے، مرفوع حدیث نہیں)۔"
+        }
+      ],
+      "further_hanafi_note_on_aisha_hadith": [
+        "اگر اس حدیث کو صحیح مان بھی لیا جائے، تو یہ حکم ان عورتوں کے لیے مخصوص ہے جن پر ولی کا ہونا لازمی اور واجب ہے (مثلاً صغیرہ یا محجور)۔",
+        "اور اگر حکم کو عام تسلیم کیا جائے، تو اس سے مراد یہ ہو سکتی ہے کہ عورت اپنے ولی سے مشورہ و اجازت لے کر از خود اپنا نکاح کر سکتی ہے۔"
+      ],
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-017",
+      "section": "شرطِ ولی",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "ولاء (ولایت) شرط نہ ہونے پر حنفیہ کے اپنے دلائل اور دوسرے فریق کے جوابات",
+      "evidence_debate": [
+        {
+          "dalil_number": 1,
+          "text": "[فَلَا جُنَاحَ عَلَيْكُمْ فِيمَا فَعَلْنَ فِي أَنفُسِهِنَّ بِالْمَعْرُوفِ]",
+          "hanafi_reading": "یہاں ولی کو خطاب ہے کہ عورت اپنے لیے جو شرعی اقدام کرے اس میں ولی بے جا دخل اندازی نہ کرے۔ اس سے معلوم ہوا کہ ولی شرطِ صحت نہیں۔ اور نکاح کے علاوہ ایسی کون سی چیز ہے جس میں عورت اپنے نفس کے متعلق مستقل فیصلہ کر سکے؟",
+          "maliki_shafi_response": "اس سے مراد یہ ہے کہ جس عورت کا شوہر انتقال کر جائے، اگر وہ اپنے میکے چلی جائے یا عدت ختم ہونے کے بعد سجے سنورے تاکہ دوسرا نکاح ہو سکے تو اس میں کوئی گناہ نہیں (یہ آیت متوفیٰ عنہا زوجہا کے بارے میں ہے)۔"
+        },
+        {
+          "dalil_number": 2,
+          "text": "[أَن يَنكِحْنَ أَزْوَاجَهُنَّ] اور [حَتَّىٰ تَنكِحَ زَوْجًا غَيْرَهُ]",
+          "note": "قرآن میں نکاح کی نسبت ولی کے بجائے عورت کی طرف کی گئی ہے۔",
+          "hanafi_reading": "یہ نسبت دلالت کرتی ہے کہ عورت اپنا نکاح خود کر سکتی ہے۔",
+          "maliki_shafi_response": "چونکہ نکاح اسی کا ہو رہا ہے اس لیے نسبت اس کی طرف کی گئی ہے، اس سے ولی کے شرط نہ ہونے پر دلالت نہیں ہوتی۔"
+        },
+        {
+          "dalil_number": 3,
+          "text": "الأَيِّمُ أَحَقُّ بِنَفْسِهَا مِنْ وَلِيِّهَا وَالْبِكْرُ تُسْتَأْمَرُ فِي نَفْسِهَا",
+          "note": "ابن عباس رضی اللہ عنہما کی حدیث",
+          "hanafi_reading": "عورت ولی کے مقابلے میں اپنے نفس کی زیادہ حقدار ہے۔",
+          "zahiriyyah_reading": "یہاں باکرہ اور ثیبہ دونوں کا حق ذکر ہے لیکن ثیبہ کا حق زیادہ دکھایا گیا ہے۔ وہ حق یہ ہے کہ ثیبہ کے لیے ولی کی شرط نہیں، جبکہ باکرہ کے لیے ولی شرطِ نکاح ہے، ورنہ باکرہ اور ثیبہ میں کیا فرق ہوگا (اور حضرت عائشہ رضی اللہ عنہا کی بطلانِ نکاح والی حدیث باکرہ کے حق میں ہے)۔",
+          "shawafi_reading": "تفریق اس بات میں ہے کہ باکرہ کی اجازت خاموشی (سکوت) سے ہے اور ثیبہ کی اجازت بول کر دینا ضروری ہے۔"
+        }
+      ],
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-018",
+      "section": "شرطِ ولی",
+      "type": "clarification",
+      "content_type": "summary",
+      "proposition": "تتمہ: ولاء (ولایت) کے باب میں خلاصہ و ترجیح",
+      "points": [
+        "بہرحال دلائل کی قوت شوافع اور مالکیہ کے پاس ہے، بالخصوص آیت [فَلَا تَعْضُلُوهُنَّ] کا حنفیہ کی طرف سے کوئی قوی جواب نہیں ملتا۔",
+        "ابن رشد: پچھلی باتوں سے معلوم ہوتا ہے کہ دونوں فریق اپنے اپنے دلائل کو اپنے موافق تعبیر کر سکتے ہیں۔",
+        "ابن رشد کا اپنا موقف: عورت از خود نکاح کر سکتی ہے، لیکن اگر ولی اس میں کوئی فساد یا عدمِ کفو دیکھے تو وہ بعد میں اس نکاح کو فسخ (توڑ) کر سکتا ہے۔"
+      ],
+      "table": null,
+      "evidence": []
+    },
+    {
+      "id": "nikah-019",
+      "section": "نکاحِ سری و شہادت",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "نکاحِ سری (پوشیدہ نکاح) کیا ہے؟ اگر نکاح کے وقت دو گواہ موجود ہوں اور انہیں راز رکھنے کا کہا جائے تو کیا یہ نکاحِ سری کہلائے گا؟",
+      "background": "علماء اس بات پر متفق ہیں کہ 'نکاحِ سری' جائز نہیں ہے۔ اختلاف اس میں ہے کہ گواہوں کی موجودگی میں پوشیدگی کی تاکید نکاحِ سری شمار ہوگی یا نہیں۔",
+      "consensus": "نکاحِ سری (بغیر گواہ کے پوشیدہ نکاح) جائز نہیں ہے۔",
+      "positions": [
+        {
+          "holder": "مالک",
+          "view": "یہ نکاحِ سری ہی ہے، اور اس نکاح کو فسخ کیا جائے گا۔"
+        },
+        {
+          "holder": "ابو حنیفہ و شافعی",
+          "view": "یہ نکاحِ سری نہیں ہے (نکاح درست ہو جائے گا)۔"
+        }
+      ],
+      "reason_for_difference": "کیا جس نکاح میں گواہ موجود ہوں (اگرچہ انہیں چھپانے کا کہا گیا ہو) اسے شرعاً 'نکاحِ سری' کہا جائے گا یا نہیں؟",
+      "evidence": [
+        {
+          "type": "hadith",
+          "text": "أَعْلِنُوا النِّكَاحَ وَاجْعَلُوهُ فِي الْمَسَاجِدِ وَاضْرِبُوا عَلَيْهِ بِالدُّفُوفِ",
+          "translation": "نکاح کا اعلان کرو، مساجد میں کرو اور اس پر دف بجاؤ",
+          "used_by": "مالکیہ"
+        },
+        {
+          "type": "athar",
+          "text": "حضرت عمر رضی اللہ عنہ ایسے چھپ کر نکاح کرنے والوں کو رجم (سنگسار کرنے) کی دھمکی دیا کرتے تھے۔",
+          "used_by": "مالکیہ"
+        },
+        {
+          "type": "reasoning",
+          "text": "اس میں گواہ موجود ہیں، یہی اعلان ہے۔",
+          "used_by": "شوافع اور حنفیہ"
+        }
+      ],
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-020",
+      "section": "نکاحِ سری و شہادت",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "نکاح میں شہادت (گواہی) کی حیثیت کیا ہے — شرطِ تمام ہے یا شرطِ صحت؟",
+      "consensus": "علماء اس بات پر متفق ہیں کہ نکاح میں شہادت یا گواہی ضروری ہے۔",
+      "positions": [
+        {
+          "holder": "مالکیہ",
+          "view": "اسے تعبدی حکمِ شرعی سمجھا، لہذا عقد کے قبول ہونے کے لیے شرطِ صحت مانا۔"
+        },
+        {
+          "holder": "شوافع",
+          "view": "یہ تعبدی بھی ہے، اعلان بھی ہے، لہذا یہ شرطِ صحت ہے۔"
+        },
+        {
+          "holder": "حنفیہ",
+          "view": "اس کا مقصد محض اعلان اور نزاع سے بچنا سمجھا، اس لیے اسے شرطِ تمام کا درجہ دیا (رخصتی/دخول سے پہلے تک گواہ مقرر کر لینا کافی ہے)۔"
+        },
+        {
+          "holder": "ابو ثور و دیگر",
+          "view": "اسے مطلقاً شرطِ نکاح نہیں مانتے (نہ شرطِ صحت اور نہ شرطِ تمام)، جیسا کہ حضرت حسن بن علی رضی اللہ عنہما کا عمل منقول ہے۔"
+        }
+      ],
+      "reason_for_difference": "کیا شہادت کا وجوب محض ایک تعبدی حکمِ شرعی ہے، یا اس کا مقصد محض بعد میں ہونے والے تنازع اور پریشانی سے بچنا ہے؟",
+      "evidence": [
+        {
+          "type": "hadith",
+          "text": "لا نكاح إلا بولي وشاهدي عدل",
+          "translation": "بغیر ولی اور دو عادل گواہوں کے نکاح قائم نہیں ہوتا",
+          "used_by": "شوافع"
+        }
+      ],
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-021",
+      "section": "صداق (مہر)",
+      "type": "ruling",
+      "content_type": "consensus",
+      "proposition": "صداق (مہر) کی شرعی حیثیت کیا ہے؟",
+      "consensus": "صداق شرطِ صحت ہے (مہر ادا کرنا واجب ہے)۔",
+      "positions": [],
+      "evidence": [
+        {
+          "type": "quran",
+          "text": "وَآتُوا النِّسَاءَ صَدُقَاتِهِنَّ نِحْلَةً",
+          "translation": "اور عورتوں کو ان کے مہر خوش دلی سے دو"
+        },
+        {
+          "type": "quran",
+          "text": "فَانكِحُوهُنَّ بِإِذْنِ أَهْلِهِنَّ وَآتُوهُنَّ أُجُورَهُنَّ",
+          "translation": "ان کے گھر والوں کی اجازت سے نکاح کرو اور ان کے مہر ادا کرو"
+        }
+      ],
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-022",
+      "section": "صداق (مہر)",
+      "type": "ruling",
+      "content_type": "consensus",
+      "proposition": "مہر کی زیادہ سے زیادہ (اکثر) مقدار کی کوئی حد ہے؟",
+      "consensus": "اتفاق ہے: زیادہ سے زیادہ مہر کی کوئی شرعی حد مقرر نہیں ہے۔",
+      "positions": [],
+      "evidence": [
+        {
+          "type": "quran",
+          "text": "وَإِنْ آتَيْتُمْ إِحْدَاهُنَّ قِنطَارًا",
+          "translation": "اگر تم نے ان میں سے کسی کو خزانہ بھی دے دیا ہو"
+        }
+      ],
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-023",
+      "section": "صداق (مہر)",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "کم سے کم (اقل) مہر کی کوئی مقررہ حد ہے؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "شافعی / احمد / اسحاق",
+          "view": "کم کی کوئی شرعی حد نہیں ہے، بشرطیکہ وہ مالیت رکھنے والی چیز ہو۔"
+        },
+        {
+          "holder": "مالکیہ",
+          "view": "کم سے کم مہر کی حد مقرر ہے: 1/4 دینار یا 3 درہم (یا تین درہم کی قیمت کے برابر، یا دونوں میں سے کسی کی قیمت کے برابر)۔"
+        },
+        {
+          "holder": "احناف",
+          "view": "کم سے کم مہر کی حد مقرر ہے: 10 درہم (یا 5 درہم / 40 درہم کے دیگر اقوال)۔"
+        }
+      ],
+      "reason_for_difference": "طرفین کا قیاس مختلف ہے۔",
+      "evidence_debate": [
+        {
+          "side": "شوافع و حنابلہ کے دلائل",
+          "qiyas": "مہر بھی تجارت کی طرح ایک عوض (بدلہ) ہے۔ جس طرح تجارت میں ثمن/قیمت کی کوئی کم سے کم حد نہیں ہوتی (مثلاً کوئی شخص اپنی گاڑی صرف دو روپے میں بھی بیچ سکتا ہے)، اسی طرح عورت کسی بھی مالیت والی چیز کو اپنا مہر بنا سکتی ہے۔",
+          "hadith_evidence": "الْتَمِسْ وَلَوْ خَاتَمًا مِنْ حَدِيدٍ (تلاش کرو، خواہ لوہے کی ایک انگوٹھی ہی کیوں نہ ہو)۔"
+        },
+        {
+          "side": "حنفیہ و مالکیہ کے دلائل و جوابات",
+          "qiyas_1": "مہر دینا عبادت ہے کیونکہ اس کا شرعی حکم دیا گیا ہے، اور عبادات محدد و متعین ہوتی ہیں۔",
+          "counter": "یہ دلیل قوی نہیں کیونکہ کئی عبادات میں حد مقرر نہیں ہوتی؛ نیز یہ قیاس مذکورہ حدیث سے بھی ٹکراتا ہے۔",
+          "hanafi_response": "لوہے کی انگوٹھی والی حدیث اس مخصوص صحابی کے ساتھ خاص (واقعہ عین) تھی۔",
+          "qiyas_for_amount": "چونکہ مہر کے ذریعے بضع (شرمگاہ) کو حلال کیا جاتا ہے، اس لیے اس کا قیاس قطعِ ید (چوری میں ہاتھ کاٹنے) پر کیا گیا۔ یعنی جتنی مقدار میں ہاتھ کاٹنا حلال ہوتا ہے (نصابِ سرقہ)، اتنی ہی اقل مہر کی حد ہوگی۔"
+        }
+      ],
+      "objection_and_tarjih": {
+        "objection": "قطعِ ید پر یہ قیاس ضعیف ہے، کیونکہ ہاتھ کاٹنا ایک سزا ہے، جبکہ بضع (شرمگاہ) کے معاملے میں لذت اور شہوت کا عنصر ہے، دونوں کا قیاس درست نہیں۔",
+        "rajih_qawl": "اس معاملے میں حنابلہ اور شوافع کا قول راجح ہے (کم سے کم مہر کی کوئی مخصوص حد نہیں)۔"
+      },
+      "table": null
+    },
+    {
+      "id": "nikah-024",
+      "section": "موانعِ نکاح",
+      "type": "list",
+      "content_type": "list",
+      "proposition": "موانعِ مؤبدہ (وہ اسباب جو ہمیشہ کے لیے نکاح حرام کر دیتے ہیں) کیا ہیں؟",
+      "items": [
+        {
+          "label": "پیدائشی / نسبی",
+          "status": "متفق علیہ"
+        },
+        {
+          "label": "رضاعی",
+          "status": "متفق علیہ"
+        },
+        {
+          "label": "سسرالی / مصاہرت",
+          "status": "متفق علیہ"
+        },
+        {
+          "label": "زنا",
+          "status": "مختلف فیہ"
+        },
+        {
+          "label": "لعان",
+          "status": "مختلف فیہ"
+        }
+      ],
+      "notes": "موانعِ نسب میں کوئی اختلاف نہیں ہے۔ جس طرح نسبی محرم عورت سے شادی نہیں ہو سکتی، اسی طرح لونڈی کے معاملے میں بھی یہی حکم ہے۔",
+      "evidence": [
+        {
+          "type": "quran",
+          "text": "حُرِّمَتْ عَلَيْكُمْ أُمَّهَاتُكُمْ ... الخ",
+          "note": "آیتِ حرمت"
+        }
+      ]
+    },
+    {
+      "id": "nikah-025",
+      "section": "موانعِ نکاح",
+      "type": "list",
+      "content_type": "narrative_list",
+      "proposition": "موانعِ غیر مؤبدہ (عارضی موانع) کیا ہیں؟ — مثالوں کے ساتھ",
+      "items": [
+        {
+          "number": 1,
+          "example": "آپ جس سے شادی کرنا چاہتے ہیں وہ کافرہ ہے۔",
+          "mane": "مانعِ کفر"
+        },
+        {
+          "number": 2,
+          "example": "اسلام لے آئی لیکن کسی کی لونڈی ہے۔",
+          "mane": "مانعِ رق"
+        },
+        {
+          "number": 3,
+          "example": "آزاد ہو گئی پھر بھی شادی نہیں کر سکتے، اس کی طبیعت خراب ہے۔",
+          "mane": "مانعِ مرض"
+        },
+        {
+          "number": 4,
+          "example": "تندرست ہو گئی لیکن آپ کے پاس تو پہلے سے چار بیویاں ہیں۔",
+          "mane": "مانعِ عدد"
+        },
+        {
+          "number": 5,
+          "example": "اس کی بہن آپ کے نکاح میں ہے۔",
+          "mane": "مانعِ جمع"
+        },
+        {
+          "number": 6,
+          "example": "بہن کو طلاق دے کر اس سے شادی کرنا چاہی، مگر یہ عورت کسی اور کی بیوی ہے۔",
+          "mane": "مانعِ زوجیت"
+        },
+        {
+          "number": 7,
+          "example": "شوہر مر گیا، شادی کر سکتے ہیں لیکن عدت پوری ہونے دیں۔",
+          "mane": "مانعِ عدت"
+        },
+        {
+          "number": 8,
+          "example": "عدت کے بعد حج کرنے چلی گئی، احرام کھلنے تک انتظار کریں۔",
+          "mane": "مانعِ احرام"
+        },
+        {
+          "number": 9,
+          "example": "شادی کے بعد تین طلاق دے دی، اب دوبارہ شادی کرنا چاہتے ہیں۔",
+          "mane": "مانعِ طلاق (تین طلاق)"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "nikah-026",
+      "section": "حرمتِ مصاہرت",
+      "type": "table",
+      "content_type": "table_comparison",
+      "proposition": "سسرالی رشتے (حرمتِ مصاہرت) کن دلائل پر مبنی ہیں اور حرمت کی علت کیا ہے؟",
+      "table": {
+        "columns": [
+          "فرد",
+          "دلیل",
+          "حرمت کی علت (عقد / جماع)"
+        ],
+        "rows": [
+          {
+            "label": "ساس",
+            "values": [
+              "وَأُمَّهَاتُ نِسَائِكُمْ",
+              "مختلف فیہ (عقد یا دخول)"
+            ]
+          },
+          {
+            "label": "ربیب (سوتیلی بیٹی)",
+            "values": [
+              "وَرَبَائِبُكُمُ اللَّاتِي فِي حُجُورِكُم",
+              "مختلف فیہ (دخول / جماع)"
+            ]
+          },
+          {
+            "label": "بہو",
+            "values": [
+              "وَحَلَائِلُ أَبْنَائِكُم",
+              "صرف عقد سے"
+            ]
+          },
+          {
+            "label": "سوتیلی ماں",
+            "values": [
+              "وَلَا تَنكِحُوا مَا نَكَحَ آبَاؤُكُم",
+              "صرف عقد سے"
+            ]
+          }
+        ]
+      },
+      "evidence": []
+    },
+    {
+      "id": "nikah-027",
+      "section": "حرمتِ مصاہرت — ربیبہ",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "کیا اپنے سوتیلے باپ کے گھر پرورش نہ پانے والی ربیبہ (سوتیلی بیٹی) بھی حرام ہوگی؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "جمہور",
+          "view": "آیت میں 'فِي حُجُورِكُم' (تمہاری گود میں/پرورش میں) کی قید اتفاقی (غالبی) ہے، احترازی نہیں۔ لہٰذا سوتیلی بیٹی خواہ باپ کے گھر پرورش پائے یا نہ پائے، دونوں صورتوں میں حرام ہوگی۔"
+        },
+        {
+          "holder": "ظاہریہ",
+          "view": "پرورش کی قید شرط ہے، لہٰذا اگر اس نے سوتیلے باپ کے ہاں پرورش نہ پائی ہو تو اس سے نکاح جائز ہے۔"
+        }
+      ],
+      "reason_for_difference": "آیت [وَرَبَائِبُكُمُ اللَّاتِي فِي حُجُورِكُم] میں 'فِي حُجُورِكُم' کی قید کو احترازی مانا جائے یا محض غالب حالت کا ذکر (غالبی) مانا جائے۔",
+      "evidence": [
+        {
+          "type": "quran",
+          "text": "وَرَبَائِبُكُمُ اللَّاتِي فِي حُجُورِكُم"
+        }
+      ],
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-028",
+      "section": "حرمتِ مصاہرت — ربیبہ",
+      "type": "table",
+      "content_type": "table_comparison",
+      "proposition": "ربیبہ کے حرام ہونے کے لیے صرف دخول/جماع شرط ہے یا محض تلذذ (لمس و نظر بشہوت) سے بھی حرام ہو جائے گی؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "ظاہریہ، شوافع (ایک قول میں)",
+          "view": "صرف صریح جماع سے حرام ہوگی۔"
+        },
+        {
+          "holder": "دیگر فقہاء",
+          "view": "محض لمس و نظر بشہوت (تلذذ) سے بھی حرام ہو جائے گی — یا صرف چھونے سے، یا صرف دیکھنے سے، یا فرج کو دیکھنے سے۔"
+        }
+      ],
+      "reason_for_difference": "آیت [اللَّاتِي دَخَلْتُم بِهِنَّ] میں 'دخول' سے کیا مراد لیا جائے — محض حقیقی جماع، یا لمس/نظر بشہوت بھی اس میں شامل ہے۔",
+      "table": {
+        "title": "تحریمِ مصاہرت بذریعہ لمس و نظر (فقہاء کا جدول)",
+        "columns": [
+          "فقہاء / ائمہ",
+          "جماع",
+          "لمس بشہوت",
+          "نظر بشہوت",
+          "حکمِ حرمت"
+        ],
+        "rows": [
+          {
+            "label": "اجماع",
+            "values": [
+              "✓",
+              null,
+              null,
+              "✓"
+            ],
+            "note": "جماع سے حرمت ثابت ہونے پر اجماع ہے۔"
+          },
+          {
+            "label": "داؤد ظاہری / شافعی",
+            "values": [
+              "✗",
+              "✓",
+              "✓",
+              "✗"
+            ],
+            "note": "اگر صرف لمس و نظر بشہوت ہو (جماع نہ ہو) تو حرمت ثابت نہیں ہوتی۔"
+          },
+          {
+            "label": "مالک / حنیفہ",
+            "values": [
+              null,
+              "شہوت کے ساتھ چھونا",
+              null,
+              "✓"
+            ],
+            "note": "شہوت کے ساتھ چھونا ہی حرمت کے لیے کافی ہے۔"
+          },
+          {
+            "label": "مالک",
+            "values": [
+              null,
+              null,
+              "✓",
+              "✓"
+            ],
+            "note": "شہوت سے دیکھنا بھی حرمت کے لیے کافی ہے۔"
+          },
+          {
+            "label": "ابو حنیفہ",
+            "values": [
+              null,
+              null,
+              "صرف فرج دیکھے شہوت سے",
+              "✓"
+            ],
+            "note": "صرف فرج کو شہوت سے دیکھنا حرمت کے لیے کافی ہے۔"
+          },
+          {
+            "label": "ثوری",
+            "values": [
+              null,
+              "✓",
+              "یونہی دیکھنا",
+              "✓"
+            ],
+            "note": "عام دیکھنا (بلا شہوت) بھی، ثوری کے نزدیک، کافی ہے۔"
+          }
+        ]
+      },
+      "evidence": []
+    },
+    {
+      "id": "nikah-029",
+      "section": "حرمتِ مصاہرت — ساس",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "ساس صرف عقد سے حرام ہوگی یا دخول سے؟",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "جمہور (ابو حنیفہ، مالک، شافعی، احمد)",
+          "view": "شرط [اللَّاتِي دَخَلْتُم بِهِنَّ] صرف ربیب کے لیے ہے، ساس محض عقدِ نکاح سے حرام ہو جاتی ہے۔"
+        },
+        {
+          "holder": "علی، ابن عباس رضی اللہ عنہما",
+          "view": "یہ شرط دونوں (ساس اور ربیب) کے لیے ہے۔ (ضعیف قول)"
+        }
+      ],
+      "reason_for_difference": "کیا شرط [اللَّاتِي دَخَلْتُم بِهِنَّ] صرف ربیب (سوتیلی بیٹی) کے ساتھ خاص ہے، یا پیچھے عطف ہو کر 'أُمَّهَاتُ نِسَائِكُمْ' (ساس) کے لیے بھی شرط ہے؟",
+      "evidence": [
+        {
+          "type": "quran",
+          "text": "وَأُمَّهَاتُ نِسَائِكُمْ وَرَبَائِبُكُمُ اللَّاتِي فِي حُجُورِكُم مِّن نِّسَائِكُمُ اللَّاتِي دَخَلْتُم بِهِنَّ"
+        }
+      ],
+      "table": null,
+      "notes": null
+    },
+    {
+      "id": "nikah-030",
+      "section": "حرمتِ مصاہرت — زنا",
+      "type": "ruling",
+      "content_type": "disagreement",
+      "proposition": "کیا شرعی نکاح سے حرام ہونا اور زنا سے حرام ہونا برابر ہے؟ (اگر کوئی شخص کسی عورت سے زنا کرے تو کیا اس کی ماں/بیٹی اس پر حرام ہوگی؟)",
+      "consensus": null,
+      "positions": [
+        {
+          "holder": "شافعی و مالک",
+          "view": "'نکاح' سے مراد 'شرعی عقدِ نکاح' ہے۔ لہٰذا زنا سے حرمتِ مصاہرت ثابت نہیں ہوگی (زانی کی ساس یا بیٹی حرام نہیں ہوگی)۔"
+        },
+        {
+          "holder": "ابو حنیفہ، ثوری، اوزاعی",
+          "view": "'نکاح' سے مراد اس کا لغوی معنی یعنی 'جماع/وطی' ہے۔ لہٰذا حرام وطی (زنا) سے بھی حرمتِ مصاہرت ثابت ہو جائے گی۔"
+        }
+      ],
+      "reason_for_difference": "قرآن اور حدیث میں لفظِ 'نکاح' کا لغوی معنی (جماع) مراد لیا جائے یا شرعی معنی (عقدِ نکاح)۔",
+      "example": {
+        "scenario": "اگر والد نے اپنی بہو سے (نعوذ باللہ) زنا کر لیا، تو کیا وہ عورت بیٹے پر حرام ہو جائے گی؟",
+        "answers": [
+          {
+            "holder": "لغوی معنی مراد لینے والے (ابو حنیفہ وغیرہ)",
+            "view": "عورت بیٹے پر حرام ہو جائے گی۔"
+          },
+          {
+            "holder": "شرعی معنی مراد لینے والے (شافعی، مالک)",
+            "view": "حرام کام (زنا) سے نسب یا شرعی حرمت ثابت نہیں ہوتی، لہٰذا وہ عورت بیٹے پر حرام نہیں ہوگی۔"
+          }
+        ]
+      },
+      "table": null,
+      "evidence": []
+    }
+  ]
+}</script>
+<div id="app"></div>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+const DATASET = JSON.parse(document.getElementById('dataset-json').textContent);
+const ENTRIES = DATASET.entries;
+const BY_ID = Object.fromEntries(ENTRIES.map(e=>[e.id,e]));
+const SECTIONS = [...new Set(ENTRIES.map(e=>e.section))];
+
+/* ---------------- hand-authored graded views (spectrum / bar) ---------------- */
+const SPECTRUM_MAP = {
+  'nikah-012': {axis:['اجبار کی نفی', 'مکمل اجبار'], points:[
+    {holder:'شافعی', value:8, view:'زبردستی نکاح نہیں کرا سکتا'},
+    {holder:'ابو تمام (متاخرین مالکیہ)', value:20, view:'کبھی بھی زبردستی نہیں کرا سکتا'},
+    {holder:'اشہب (متاخرین مالکیہ)', value:55, view:'جب تک بالغ نہ ہو، زبردستی کرا سکتا ہے'},
+    {holder:'مالک اور ابو حنیفہ', value:75, view:'باپ زبردستی نکاح کرا سکتا ہے'},
+    {holder:'سحنون (متاخرین مالکیہ)', value:95, view:'بالغ ہونے کے بعد بھی زبردستی کرا سکتا ہے'},
+  ]},
+  'nikah-016': {axis:['شرط نہیں', 'شرطِ صحت'], points:[
+    {holder:'ابو حنیفہ', value:10, view:'شرط نہیں ہے — کسی کے لیے بھی نہیں'},
+    {holder:'داؤد ظاہری', value:50, view:'صرف باکرہ کے لیے شرط، ثیبہ کے لیے نہیں'},
+    {holder:'مالک اور شافعی', value:90, view:'شرطِ صحت — باکرہ و ثیبہ سب کے لیے'},
+  ]},
+  'nikah-020': {axis:['شرط نہیں', 'شرطِ صحت'], points:[
+    {holder:'ابو ثور و دیگر', value:8, view:'مطلقاً شرطِ نکاح نہیں'},
+    {holder:'حنفیہ', value:50, view:'شرطِ تمام — رخصتی سے پہلے کافی'},
+    {holder:'مالکیہ', value:92, view:'شرطِ صحت — عینِ وقت ضروری'},
+    {holder:'شوافع', value:92, view:'شرطِ صحت — عینِ وقت ضروری'},
+  ]},
+  'nikah-006': {axis:['دیکھنا جائز نہیں', 'سب کچھ دیکھ سکتا ہے'], points:[
+    {holder:'ایک جماعت', value:6, view:'دیکھنا جائز نہیں ہے'},
+    {holder:'مالکیہ', value:38, view:'صرف دونوں ہتھیلیاں اور چہرہ'},
+    {holder:'حنفیہ', value:64, view:'دونوں پاؤں، ہتھیلیاں، اور چہرہ'},
+    {holder:'ظاہریہ', value:94, view:'دونوں شرمگاہ کے علاوہ سب کچھ'},
+  ]},
+  'nikah-015': {axis:['صرف باپ / دادا', 'کوئی بھی ولی'], points:[
+    {holder:'شوافع', value:14, view:'صرف باپ / دادا کر سکتے ہیں'},
+    {holder:'مالکیہ', value:55, view:'باپ، یا وہ شخص جسے باپ وصیت کر جائے'},
+    {holder:'حنفیہ', value:90, view:'کوئی بھی ولی کر سکتا ہے'},
+  ]},
+  'nikah-011': {axis:['اجبار کی نفی', 'باپ/وصی مجبور کر سکتا ہے'], points:[
+    {holder:'ابو حنیفہ / ثوری / اوزاعی', value:10, view:'رضا کے بغیر نکاح نہیں ہو سکتا'},
+    {holder:'شافعی و ابن ابی لیلیٰ', value:55, view:'صرف باپ (یا دادا) مجبور کر سکتا ہے'},
+    {holder:'مالکیہ', value:78, view:'باپ یا وصیِ باپ مجبور کر سکتا ہے (جب تک بہت بڑی نہ ہو)'},
+  ]},
+  'nikah-008': {axis:['محدود الفاظ', 'وسیع الفاظ'], points:[
+    {holder:'شافعی', value:15, view:'صرف نکاح / تزویج کے الفاظ سے شادی ہوگی'},
+    {holder:'مالک / ابو حنیفہ', value:85, view:'ہبۃ / صدقۃ / بیع کے صیغے سے بھی ہو جائے گی'},
+  ]},
+  'nikah-027': {axis:['محدود حرمت (صرف پرورش پر)', 'مطلق حرمت — ہر صورت میں'], points:[
+    {holder:'ظاہریہ', value:15, view:'پرورش نہ پائی ہو تو نکاح جائز ہے'},
+    {holder:'جمہور', value:88, view:'پرورش پائے یا نہ پائے، دونوں صورت میں حرام ہوگی'},
+  ]},
+};
+const BAR_MAP = {
+  'nikah-023': {unit:'درہم (تقریباً)', max:12, bars:[
+    {holder:'شافعی / احمد / اسحاق', value:0, label:'کوئی حد نہیں'},
+    {holder:'مالکیہ', value:3, label:'٣ درہم (١/٤ دینار)'},
+    {holder:'احناف', value:10, label:'١٠ درہم'},
+  ]},
+};
+
+/* ---------- dynamic theme environment (glow orbs react to content_type) ---------- */
+const THEME_COLORS = {
+  disagreement: ['var(--vermillion)','var(--gold)','var(--amber)','var(--violet)'],
+  consensus: ['var(--malachite)','var(--gold)','var(--malachite-soft)','var(--gold-bright)'],
+  table_comparison: ['var(--violet)','var(--gold)','var(--amber)','var(--mist)'],
+  definition: ['var(--gold)','var(--violet)','var(--gold-bright)','var(--amber)'],
+  list: ['var(--amber)','var(--gold)','var(--malachite)','var(--violet)'],
+  narrative_list: ['var(--amber)','var(--vermillion)','var(--gold)','var(--violet)'],
+  summary: ['var(--gold)','var(--malachite)','var(--mist)','var(--gold-bright)'],
+  home: ['var(--gold)','var(--vermillion)','var(--malachite)','var(--violet)'],
+};
+function applyTheme(ct){
+  const c = THEME_COLORS[ct] || THEME_COLORS.home;
+  const root = document.documentElement.style;
+  root.setProperty('--theme-a', c[0]);
+  root.setProperty('--theme-b', c[1]);
+  root.setProperty('--theme-c', c[2]);
+  root.setProperty('--theme-d', c[3]);
+}
+
+const KEY_LABELS = {
+  side:'فریق', shawafi_maliki_reading:'شوافع و مالکیہ کی قرأت', hanafi_response:'حنفیہ کا جواب',
+  hanafi_reading:'حنفیہ کی قرأت', maliki_shafi_response:'مالکیہ و شوافع کا جواب',
+  zahiriyyah_reading:'ظاہریہ کی قرأت', shawafi_reading:'شوافع کی قرأت', qiyas:'قیاس',
+  hadith_evidence:'حدیث سے استدلال', qiyas_1:'قیاس', counter:'نقد / تردید',
+  qiyas_for_amount:'مقدار کے لیے قیاس', note:'نوٹ',
+};
+
+/* ---------------- color per scholar ---------------- */
+const PALETTE = ['#C4A052','#B4502F','#3F7D5C','#7C6FA6','#C77B3E','#5B8AA6','#A65B8A'];
+const colorCache = {};
+function colorFor(name){
+  if(colorCache[name]) return colorCache[name];
+  let h=0; for(let i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i))>>>0;
+  const c = PALETTE[h % PALETTE.length];
+  colorCache[name]=c; return c;
+}
+
+/* ---------------- icons ---------------- */
+const ICONS = {
+  disagreement:`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6M12 9L6 20M12 9l6 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="4" r="1.6" fill="currentColor"/><circle cx="6" cy="21" r="1.6" fill="currentColor"/><circle cx="18" cy="21" r="1.6" fill="currentColor"/></svg>`,
+  consensus:`<svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  table_comparison:`<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10h17M3.5 15h17M10 4v16" stroke="currentColor" stroke-width="1.2"/></svg>`,
+  definition:`<svg viewBox="0 0 24 24" fill="none"><path d="M6 4h9l4 4v12H6V4z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+  list:`<svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="6" r="1.4" fill="currentColor"/><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="5" cy="18" r="1.4" fill="currentColor"/><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+  narrative_list:`<svg viewBox="0 0 24 24" fill="none"><path d="M4 6c4-2 12-2 16 0v13c-4-2-12-2-16 0V6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 6v13" stroke="currentColor" stroke-width="1.2"/></svg>`,
+  summary:`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 12.5l2.3 2.3L16 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+function iconFor(ct){ return ICONS[ct] || ICONS.list; }
+const EMBLEM = `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="#C4A052" stroke-width="1"/><circle cx="32" cy="32" r="22" stroke="#C4A052" stroke-width="1"/><g stroke="#C4A052" stroke-width="1">${Array.from({length:8}).map((_,i)=>{const a=i*Math.PI/4;const x1=32+22*Math.cos(a),y1=32+22*Math.sin(a),x2=32+30*Math.cos(a),y2=32+30*Math.sin(a);return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;}).join('')}</g><circle cx="32" cy="32" r="4" fill="#C4A052"/></svg>`;
+
+/* ---------------- utils ---------------- */
+function slug(s){ return s.replace(/[^\p{L}\p{N}]+/gu,'-'); }
+function esc(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/"/g,'&quot;'); }
+function toArabicNum(n){ const d=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩']; return String(n).split('').map(c=>/[0-9]/.test(c)?d[c]:c).join(''); }
+
+/* ---------- broad theme groups for the deck carousels ---------- */
+const THEME_GROUPS = [
+  {title:'نکاح کا حکم و تعارف', desc:'نکاح کیا ہے، اور شریعت میں اس کا بنیادی حکم', ids:['nikah-001','nikah-002']},
+  {title:'خطبہ (منگنی) کے مسائل', desc:'پیغامِ نکاح سے متعلق احکام', ids:['nikah-003','nikah-004','nikah-005']},
+  {title:'اجبار، ولایت اور رضا کے مسائل', desc:'نکاح میں کس کی رضا اور کس کا اختیار معتبر ہے', ids:['nikah-006','nikah-007','nikah-008','nikah-009','nikah-010','nikah-011','nikah-012','nikah-013','nikah-014','nikah-015','nikah-016','nikah-017','nikah-018']},
+  {title:'گواہی و مہر کے احکام', desc:'نکاح کی رسمی شرائط: شہادت اور صداق', ids:['nikah-019','nikah-020','nikah-021','nikah-022','nikah-023']},
+  {title:'موانعِ نکاح و حرمتِ مصاہرت', desc:'وہ رشتے اور اسباب جو نکاح کو ہمیشہ یا عارضی طور پر روکتے ہیں', ids:['nikah-024','nikah-025','nikah-026','nikah-027','nikah-028','nikah-029','nikah-030']},
+];
+
+function deckCardHTML(e, idx){
+  const n = ENTRIES.indexOf(e)+1;
+  const tagText = {ruling:'مسئلہ', definition:'تعریف', table:'جدول', list:'فہرست', clarification:'خلاصہ'}[e.type] || e.type;
+  const title = e.proposition || e.term || '—';
+  return `
+  <div class="deck-card" data-entry="${e.id}" data-idx="${idx}" tabindex="0" role="button">
+    <div class="folio-top">
+      <span class="folio-num">${toArabicNum(n).padStart(2,'۰')}</span>
+      <span class="folio-glyph" style="color:var(--gold)">${iconFor(e.content_type)}</span>
+    </div>
+    <div class="folio-title">${title}</div>
+    <div class="folio-foot">
+      <span class="folio-tag">${tagText}</span>
+      ${e.positions && e.positions.length>1 ? `<span>${toArabicNum(e.positions.length)} اقوال</span>` : ''}
+    </div>
+  </div>`;
+}
+
+function cardOffsetStyle(offset){
+  const a = Math.abs(offset);
+  if(a>2) return {transform:'translate(0,30px) scale(.55) rotate(0deg)', z:0, op:0, pe:'none'};
+  const dir = Math.sign(offset);
+  const tx = a===0 ? 0 : (a===1 ? 78 : 144);
+  const ty = a===0 ? 0 : a*12;
+  const rot = a===0 ? 0 : (a===1 ? 8 : 15);
+  const scale = a===0 ? 1 : (a===1 ? 0.93 : 0.86);
+  const op = a===0 ? 1 : (a===1 ? 0.85 : 0.55);
+  return {transform:`translate(${dir*tx}px, ${ty}px) rotate(${dir*rot}deg) scale(${scale})`, z:10-a, op, pe:'auto'};
+}
+
+function setActive(deckEl, group, newIndex){
+  const n = group.ids.length;
+  const idx = ((newIndex % n) + n) % n;
+  deckEl.dataset.active = idx;
+  deckEl.querySelectorAll('.deck-card').forEach(card=>{
+    const cardIdx = +card.dataset.idx;
+    let offset = cardIdx - idx;
+    if(offset > n/2) offset -= n;
+    if(offset < -n/2) offset += n;
+    const st = cardOffsetStyle(offset);
+    card.style.transform = st.transform;
+    card.style.zIndex = st.z;
+    card.style.opacity = st.op;
+    card.style.pointerEvents = st.pe;
+  });
+  const counter = deckEl.querySelector('.deck-counter');
+  if(counter) counter.textContent = `${toArabicNum(idx+1)} / ${toArabicNum(n)}`;
+}
+
+/* ================= HOME ================= */
+function homeHTML(){
+  const scholarSet = new Set();
+  ENTRIES.forEach(e=>(e.positions||[]).forEach(p=>scholarSet.add(p.holder)));
+
+  return `
+  <header class="hero">
+    <div class="hero-emblem">${EMBLEM}</div>
+    <p class="eyebrow">فقہ المقارن — خلافی مسائل</p>
+    <h1 class="split-reveal" id="hero-title">کتاب النکاح</h1>
+    <p class="hero-sub">${DATASET.topic} — جمہور، حنفیہ، مالکیہ، شافعیہ اور ظاہریہ کے دلائل کا تقابلی مطالعہ، اسی نوٹس پر مبنی جو آپ نے فراہم کیے۔</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="num">${toArabicNum(ENTRIES.length)}</span><span class="label">مسائل</span></div>
+      <div class="stat"><span class="num">${toArabicNum(THEME_GROUPS.length)}</span><span class="label">ابواب</span></div>
+      <div class="stat"><span class="num">${toArabicNum(scholarSet.size)}</span><span class="label">اقوالِ فقہاء</span></div>
+    </div>
+  </header>
+  <nav class="chapter-nav">
+    ${THEME_GROUPS.map((g,i)=>`<button class="chip" data-goto="tg-${i}">${g.title}</button>`).join('')}
+  </nav>
+  <main>
+    ${THEME_GROUPS.map((g,i)=>`
+      <section class="theme-group" id="tg-${i}">
+        <div class="tg-head">
+          <h2 class="tg-title">${g.title}</h2>
+          <p class="tg-desc">${g.desc}</p>
+        </div>
+        <div class="deck" data-group="${i}" data-active="0">
+          <div class="deck-stage">
+            ${g.ids.map((id,idx)=>deckCardHTML(BY_ID[id], idx)).join('')}
+          </div>
+          <div class="deck-controls">
+            <button class="deck-arrow deck-prev" aria-label="سابقہ">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="deck-counter">${toArabicNum(1)} / ${toArabicNum(g.ids.length)}</span>
+            <button class="deck-arrow deck-next" aria-label="اگلا">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    `).join('')}
+  </main>
+  <footer class="site-footer">${DATASET.note}</footer>
+  `;
+}
+
+function folioCard(e){
+  const n = ENTRIES.indexOf(e)+1;
+  const tagText = {ruling:'مسئلہ', definition:'تعریف', table:'جدول', list:'فہرست', clarification:'خلاصہ'}[e.type] || e.type;
+  const title = e.proposition || e.term || '—';
+  return `
+  <div class="folio" data-entry="${e.id}" tabindex="0" role="button">
+    <div class="folio-top">
+      <span class="folio-num">${toArabicNum(n).padStart(2,'۰')}</span>
+      <span class="folio-glyph" style="color:var(--gold)">${iconFor(e.content_type)}</span>
+    </div>
+    <div class="folio-title">${title}</div>
+    <div class="folio-foot">
+      <span class="folio-tag">${tagText}</span>
+      ${e.positions && e.positions.length>1 ? `<span>${toArabicNum(e.positions.length)} اقوال</span>` : ''}
+    </div>
+  </div>`;
+}
+
+/* ================= ENTRY SCENE ================= */
+function entryHTML(e){
+  const idx = ENTRIES.indexOf(e);
+  const prev = ENTRIES[idx-1], next = ENTRIES[idx+1];
+  return `
+  <div class="scene-header">
+    <button class="back-btn" data-home>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      فہرست
+    </button>
+    <p class="scene-crumb">${e.section}</p>
+    <h1 class="scene-title split-reveal" id="scene-title">${e.proposition || e.term}</h1>
+    <p class="scene-progress">${toArabicNum(idx+1)} / ${toArabicNum(ENTRIES.length)}</p>
+  </div>
+  ${entryBody(e)}
+  <div class="scene-nav">
+    ${prev ? `<button class="nav-btn" data-entry="${prev.id}"><span class="navlabel">◀ سابقہ</span><span class="navtitle">${prev.proposition||prev.term}</span></button>` : `<span></span>`}
+    ${next ? `<button class="nav-btn" data-entry="${next.id}"><span class="navlabel">اگلا ▶</span><span class="navtitle">${next.proposition||next.term}</span></button>` : `<span></span>`}
+  </div>
+  `;
+}
+
+function entryBody(e){
+  const parts = [];
+
+  if(e.term) parts.push(definitionBlock(e));
+  if(e.background) parts.push(block('پس منظر', `<p class="paragraph">${e.background}</p>`));
+  if(e.scenario) parts.push(block('منظرنامہ', `<p class="paragraph">${e.scenario}</p>`));
+  if(e.consensus) parts.push(block('اجماع', consensusBanner(e.consensus)));
+
+  if(e.positions && e.positions.length>=2){
+    parts.push(block('اقوالِ علماء', positionColumns(e) + carousel(e)));
+  } else if(e.positions && e.positions.length===1){
+    const p = e.positions[0];
+    parts.push(block('قول', `<div class="single-card"><span class="pcard-holder" style="color:var(--gold-bright)">${p.holder}</span><p class="pcard-view">${p.view}</p></div>`));
+  }
+
+  if(SPECTRUM_MAP[e.id]) parts.push(block('درجہ بندی', spectrumBlock(SPECTRUM_MAP[e.id])));
+  if(BAR_MAP[e.id]) parts.push(block('مقدار کا تقابل', barChartBlock(BAR_MAP[e.id])));
+
+  if(e.detail_positions) parts.push(block('شرائط کی تفصیل', `<div class="addendum">${e.detail_positions.map(t=>`<p>${t}</p>`).join('')}</div>`));
+
+  if(e.table) parts.push(block(e.table.title || 'جدول', tableBlock(e.table)));
+  if(e.notes_list) parts.push(block('توضیحات', `<div class="addendum">${e.notes_list.map(t=>`<p>${t}</p>`).join('')}</div>`));
+
+  if(e.evidence_debate && e.evidence_debate.length){
+    parts.push(block('دلیل و مناقشہ', stickyDebate(e.evidence_debate, e.id)));
+  } else if(e.reason_for_difference){
+    if(e.evidence && e.evidence.length){
+      parts.push(block('سببِ اختلاف', stickyReason(e)));
+    } else {
+      parts.push(block('سببِ اختلاف', `<p class="paragraph">${e.reason_for_difference}</p>`));
+    }
+  } else if(e.evidence && e.evidence.length){
+    parts.push(block('دلائل', evidencePanel(e.evidence)));
+  }
+
+  if(e.followup){
+    parts.push(block(e.followup.label || 'ضمنی سوال', followupBlock(e.followup)));
+  }
+
+  if(e.objection_and_response){
+    parts.push(block('توضیح و رد', verdictCard([
+      ['اعتراض / رد', e.objection_and_response.hanafiyyah_dalil || e.objection_and_response.objection],
+      ['جواب', e.objection_and_response.radd || e.objection_and_response.response],
+    ])));
+  }
+  if(e.objection_and_tarjih){
+    parts.push(block('راجح قول', verdictCard([
+      ['اعتراض', e.objection_and_tarjih.objection],
+      ['راجح', e.objection_and_tarjih.rajih_qawl],
+    ])));
+  }
+  if(e.example){
+    parts.push(block('مثال', exampleBlock(e.example)));
+  }
+  if(e.further_hanafi_note_on_aisha_hadith){
+    parts.push(block('مزید وضاحت', `<div class="addendum">${e.further_hanafi_note_on_aisha_hadith.map(t=>`<p>${t}</p>`).join('')}</div>`));
+  }
+  if(e.items){
+    if(e.content_type==='narrative_list') parts.push(block('تفصیل', narrativeList(e.items)));
+    else parts.push(block('تفصیل', plainList(e.items)));
+  }
+  if(e.points){
+    parts.push(block('خلاصہ', `<div class="addendum">${e.points.map(t=>`<p>${t}</p>`).join('')}</div>`));
+  }
+  if(e.notes && typeof e.notes === 'string'){
+    parts.push(`<div class="block"><p class="footnote">${e.notes}</p></div>`);
+  }
+  return parts.join('');
+}
+
+function block(label, inner){
+  return `<div class="block"><p class="block-label">${label}</p>${inner}</div>`;
+}
+
+function definitionBlock(e){
+  return `
+  <div class="block">
+    <h2 class="def-term">${e.term}</h2>
+    <div class="def-steps">
+      ${e.meanings.map(m=>`
+        <div class="def-step">
+          <span class="def-kind">${m.kind}</span>
+          <p class="def-meaning">${m.meaning}</p>
+          ${m.example ? `<p class="def-example">${m.example}</p>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function consensusBanner(text){
+  return `<div class="consensus-banner">
+    <span class="seal">${ICONS.consensus}</span>
+    <p><span class="tag">اجماع</span>${text}</p>
+  </div>`;
+}
+
+/* -------- position column chart (bar-chart style) + carousel -------- */
+function rateInfo(entryId, holder){
+  const spec = SPECTRUM_MAP[entryId];
+  if(!spec) return null;
+  const pt = spec.points.find(p=>p.holder===holder);
+  if(pt) return {height: 25 + (pt.value/100)*75, ranked:true};
+  return {height:55, ranked:false};
+}
+
+function positionColumns(e){
+  const spec = SPECTRUM_MAP[e.id];
+  return `
+  <div class="col-chart">
+    <div class="col-topic">
+      <span class="ct-tag">مسئلہ</span>
+      <p>${e.proposition || e.term}</p>
+    </div>
+    <div class="col-track">
+      <div class="col-baseline"></div>
+      ${e.positions.map((p,i)=>{
+        const c = colorFor(p.holder);
+        const info = spec ? rateInfo(e.id, p.holder) : null;
+        const h = info ? info.height : 100;
+        const unranked = info && !info.ranked;
+        return `
+        <div class="col-bar${unranked?' col-unranked':''}" data-idx="${i}" data-entry="${e.id}" style="--accent:${c};--target-h:${h}%" tabindex="0" role="button">
+          <div class="col-fill-wrap">
+            <div class="col-fill">
+              <div class="col-cap"></div>
+            </div>
+          </div>
+          <span class="col-name">${p.holder}${unranked?'<span class="col-note">(الگ نوعیت کی رائے)</span>':''}</span>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function carousel(e){
+  return `<div class="carousel">
+    ${e.positions.map((p,i)=>{
+      const c = colorFor(p.holder);
+      return `
+      <div class="pcard" id="pos-${e.id}-${i}" style="--accent:${c}">
+        <span class="pcard-holder">${p.holder}</span>
+        <p class="pcard-view">${p.view}</p>
+        ${p.detail ? `<p class="pcard-detail">${p.detail}</p>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+/* -------- spectrum / bar -------- */
+function spectrumBlock(spec){
+  const sorted = [...spec.points].sort((a,b)=>a.value-b.value);
+  let lastVal = -999, tier = 0;
+  const laid = sorted.map(p=>{
+    tier = (p.value - lastVal < 16) ? (tier===0?1:0) : 0;
+    lastVal = p.value;
+    return {...p, tier};
+  });
+  return `
+  <div class="spectrum-block">
+    <div class="spectrum-axis">
+      <div class="spectrum-bar"></div>
+      ${laid.map((p,i)=>`
+        <div class="spectrum-marker tier-${p.tier}" data-i="${i}" style="right:${100-p.value}%">
+          <div class="dot" tabindex="0"></div>
+          <span class="mlabel">${p.holder}</span>
+          <div class="mpop"><span class="plabel">وضاحت</span>${p.view}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="spectrum-caption"><span>${spec.axis[0]}</span><span>${spec.axis[1]}</span></div>
+  </div>`;
+}
+
+function barChartBlock(spec){
+  return `
+  <div class="barchart" data-bar>
+    ${spec.bars.map(b=>{
+      const h = Math.max(6, (b.value/spec.max)*100);
+      return `
+      <div class="bar-col">
+        <span class="bar-val">${b.value===0?'—':toArabicNum(b.value)}</span>
+        <div class="bar-fill" data-h="${h}" style="${b.value===0?'background:transparent;border:2px dashed var(--gold);':''}"></div>
+        <span class="bar-label">${b.holder}</span>
+        <span class="bar-label" style="color:var(--mist-dim);font-size:12px">${b.label}</span>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+/* -------- table -------- */
+function tableBlock(t){
+  const cellHTML = (v,note)=>{
+    if(v==='✓') return `<span class="mark-yes">${ICONS.consensus}</span>`;
+    if(v==='✗') return `<svg class="mark-no" viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    if(v==null || v==='') return `<span class="cell-empty">—</span>`;
+    return `<span>${v}</span>`;
+  };
+  return `
+  <table class="gtable">
+    <thead><tr>${t.columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead>
+    <tbody>
+      ${t.rows.map(r=>`
+        <tr>
+          <td>${r.label}</td>
+          ${r.values.map(v=>`<td>${cellHTML(v)}${r.note?`<div class="cell-tooltip">${r.note}</div><span class="cell-note-flag"></span>`:''}</td>`).join('')}
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>`;
+}
+
+/* -------- sticky debate / reason -------- */
+function stickyDebate(debate, id){
+  const first = debate[0];
+  const blocks = debate.map((d,i)=>{
+    const sub = Object.keys(d).filter(k=>!['dalil_number','text'].includes(k))
+      .map(k=>`<div class="debate-sub"><span class="debate-sub-label">${KEY_LABELS[k]||k}</span><p class="debate-sub-text">${d[k]}</p></div>`).join('');
+    return `<div class="debate-block${i===0?' active':''}" data-proof="${esc(d.text)}" data-idx="${i}">
+      <span class="debate-num">دلیل ${toArabicNum(d.dalil_number ?? i+1)}</span>
+      ${sub}
+    </div>`;
+  }).join('');
+  return `<div class="debate-wrap" data-debate="${id}">
+    <div class="debate-sticky">
+      <span class="debate-eyebrow">دلیل</span>
+      <div class="debate-proof"><p class="proof-arabic" id="proof-${id}">${first.text}</p></div>
+    </div>
+    <div class="debate-scroll">${blocks}</div>
+  </div>`;
+}
+
+function chunkSentences(text, n){
+  const sentences = text.split(/(?<=۔)/).map(s=>s.trim()).filter(Boolean);
+  if(sentences.length<=n) return sentences.length? sentences : [text];
+  const out=[]; const per=Math.ceil(sentences.length/n);
+  for(let i=0;i<n;i++) out.push(sentences.slice(i*per,(i+1)*per).join(' '));
+  return out.filter(Boolean);
+}
+
+function stickyReason(e){
+  const ev = e.evidence || [];
+  const n = Math.max(1, Math.min(ev.length||1, 4));
+  const chunks = chunkSentences(e.reason_for_difference, n);
+  const blocks = chunks.map((c,i)=>{
+    const proof = ev[i] ? ev[i].text : (ev[0]? ev[0].text : 'سببِ اختلاف');
+    return `<div class="debate-block${i===0?' active':''}" data-proof="${esc(proof)}" data-idx="${i}">
+      <p class="reason-text">${c}</p>
+    </div>`;
+  }).join('');
+  const firstProof = ev[0] ? ev[0].text : chunks[0];
+  return `<div class="debate-wrap" data-debate="${e.id}">
+    <div class="debate-sticky">
+      <span class="debate-eyebrow">${ev.length? 'دلیل' : 'خلاصہ'}</span>
+      <div class="debate-proof"><p class="proof-arabic" id="proof-${e.id}" style="${ev.length? '' : 'font-family:var(--font-nastaliq);color:var(--folio);font-size:16px;line-height:2;'}">${firstProof}</p></div>
+    </div>
+    <div class="debate-scroll">${blocks}</div>
+  </div>`;
+}
+
+function evidencePanel(evidence){
+  return `<div class="evidence-panel">
+    ${evidence.map(ev=>`
+      <div class="evidence-item">
+        <span class="etype">${({quran:'قرآن',hadith:'حدیث',hadith_narrative:'حدیث / روایت',athar:'اثر',reasoning:'استدلال'})[ev.type]||ev.type}</span>
+        <div class="daleel" tabindex="0">
+          <p>${ev.text}</p>
+          ${(ev.translation||ev.used_by) ? `<div class="daleel-pop"><span class="plabel">وضاحت</span>${ev.translation?`<p style="margin:0 0 6px">${ev.translation}</p>`:''}${ev.used_by?`<p style="margin:0;font-size:12px;color:var(--mist-dim)">مستدل: ${ev.used_by}</p>`:''}</div>` : ''}
+        </div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+/* -------- misc blocks -------- */
+function verdictCard(rows){
+  return `<div class="verdict-card">
+    <span class="vtag">${ICONS.summary} خلاصہ</span>
+    ${rows.filter(r=>r[1]).map(r=>`<p><strong style="color:var(--gold-bright)">${r[0]}:</strong> ${r[1]}</p>`).join('')}
+  </div>`;
+}
+
+function followupBlock(f){
+  return `<div class="followup-card">
+    ${f.question ? `<p class="paragraph">${f.question}</p>` : ''}
+    ${f.answer ? `<p class="paragraph" style="color:var(--gold-bright)">${f.answer}</p>` : ''}
+    ${f.evidence && f.evidence.length ? evidencePanel(f.evidence) : ''}
+  </div>`;
+}
+
+function exampleBlock(ex){
+  return `<div class="example-block">
+    <p class="example-scenario">${ex.scenario}</p>
+    <div class="example-answers">
+      ${ex.answers.map(a=>`<div class="eanswer"><span class="eholder">${a.holder}</span><p>${a.view}</p></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function narrativeList(items){
+  return `<div class="nlist">
+    ${items.map(it=>`
+      <div class="nitem" data-n="${toArabicNum(it.number)}">
+        <p>${it.example}</p>
+        <span class="mane">${it.mane}</span>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+function plainList(items){
+  return `<div class="plist">
+    ${items.map(it=>`
+      <div class="pitem">
+        <span class="badge ${it.status && it.status.includes('متفق')?'agree':'differ'}">${it.status}</span>
+        <span class="lbl">${it.label}</span>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+/* ================= ROUTER / RENDER ================= */
+const app = document.getElementById('app');
+
+function render(){
+  const hash = location.hash.replace('#/','');
+  if(hash.startsWith('entry/')){
+    const id = hash.slice(6);
+    const e = BY_ID[id];
+    if(e){ swap(entryHTML(e), ()=>initEntry(e)); return; }
+  }
+  swap(homeHTML(), initHome);
+}
+
+function swap(html, after){
+  app.classList.add('leaving');
+  setTimeout(()=>{
+    app.innerHTML = html;
+    app.classList.remove('leaving');
+    app.classList.add('entering');
+    window.scrollTo({top:0, behavior:'auto'});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      app.classList.add('entered');
+      app.classList.remove('entering');
+      after && after();
+    }));
+  }, 180);
+}
+
+function splitReveal(el, stagger=32){
+  if(!el) return;
+  const text = el.textContent;
+  el.innerHTML = text.split(/(\s+)/).map(w=>w.trim() ? `<span class="wrd">${w}</span>` : w).join('');
+  el.querySelectorAll('.wrd').forEach((s,i)=>{ s.style.transitionDelay = (i*stagger)+'ms'; });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('revealed')));
+}
+
+function initHome(){
+  applyTheme('home');
+  splitReveal(document.getElementById('hero-title'), 40);
+  document.querySelectorAll('.deck').forEach(deckEl=>{
+    const gi = +deckEl.dataset.group;
+    const group = THEME_GROUPS[gi];
+    const dio = new IntersectionObserver(ents=>{
+      ents.forEach(ent=>{
+        if(ent.isIntersecting){
+          setActive(deckEl, group, 0);
+          dio.unobserve(deckEl);
+        }
+      });
+    }, {threshold:0.2});
+    dio.observe(deckEl);
+  });
+}
+
+function initEntry(e){
+  applyTheme(e.content_type);
+  splitReveal(document.getElementById('scene-title'), 26);
+
+  // column chart: bars grow up from baseline, cap pops after (triggers when scrolled into view)
+  document.querySelectorAll('.col-chart').forEach(chart=>{
+    const bars = chart.querySelectorAll('.col-bar');
+    const chio = new IntersectionObserver(ents=>{
+      ents.forEach(ent=>{
+        if(ent.isIntersecting){
+          bars.forEach((b,i)=>{
+            setTimeout(()=>b.classList.add('grown'), 120+i*140);
+          });
+          chio.unobserve(chart);
+        }
+      });
+    }, {threshold:0.3});
+    chio.observe(chart);
+  });
+
+  // carousel entrance
+  const cards = document.querySelectorAll('.pcard');
+  const cio = new IntersectionObserver(ents=>{
+    ents.forEach(ent=>{
+      if(ent.isIntersecting){
+        const idx = [...cards].indexOf(ent.target);
+        ent.target.style.transitionDelay = (idx*80)+'ms';
+        ent.target.classList.add('in');
+        cio.unobserve(ent.target);
+      }
+    });
+  }, {threshold:0.2});
+  cards.forEach(c=>cio.observe(c));
+
+  // column click -> scroll to matching card + pulse
+  document.querySelectorAll('.col-bar[data-idx]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const idx = b.dataset.idx, id = b.dataset.entry;
+      const card = document.getElementById(`pos-${id}-${idx}`);
+      if(card){
+        card.scrollIntoView({behavior:'smooth', inline:'start', block:'nearest'});
+        card.classList.add('pulse');
+        setTimeout(()=>card.classList.remove('pulse'), 1200);
+      }
+    });
+  });
+
+  // spectrum: bar grows in, then markers pop (triggers when scrolled into view)
+  document.querySelectorAll('.spectrum-block').forEach(block=>{
+    const bar = block.querySelector('.spectrum-bar');
+    const markers = block.querySelectorAll('.spectrum-marker');
+    const sio = new IntersectionObserver(ents=>{
+      ents.forEach(ent=>{
+        if(ent.isIntersecting){
+          requestAnimationFrame(()=>requestAnimationFrame(()=>bar && bar.classList.add('grown')));
+          markers.forEach((m,i)=>setTimeout(()=>m.classList.add('in'), 380+i*130));
+          sio.unobserve(block);
+        }
+      });
+    }, {threshold:0.4});
+    sio.observe(block);
+  });
+
+  // bar chart fill (triggers when scrolled into view)
+  document.querySelectorAll('.barchart').forEach(chart=>{
+    const bars = chart.querySelectorAll('.bar-fill');
+    const bio = new IntersectionObserver(ents=>{
+      ents.forEach(ent=>{
+        if(ent.isIntersecting){
+          bars.forEach((b,i)=>{
+            const h = b.dataset.h;
+            setTimeout(()=>{ b.style.height = h+'%'; }, 200+i*120);
+          });
+          bio.unobserve(chart);
+        }
+      });
+    }, {threshold:0.4});
+    bio.observe(chart);
+  });
+
+  // narrative list / def steps reveal on scroll
+  const revealables = document.querySelectorAll('.nitem, .def-step');
+  const rio = new IntersectionObserver(ents=>{
+    ents.forEach(ent=>{ if(ent.isIntersecting){ ent.target.classList.add('in'); rio.unobserve(ent.target); } });
+  }, {threshold:0.25});
+  revealables.forEach(r=>rio.observe(r));
+
+  // sticky debate: swap proof text as blocks scroll through center
+  document.querySelectorAll('.debate-wrap').forEach(wrap=>{
+    const id = wrap.dataset.debate;
+    const proofEl = document.getElementById(`proof-${id}`);
+    const blocks = wrap.querySelectorAll('.debate-block');
+    if(!blocks.length) return;
+    const dio = new IntersectionObserver(ents=>{
+      ents.forEach(ent=>{
+        if(ent.isIntersecting){
+          blocks.forEach(b=>b.classList.remove('active'));
+          ent.target.classList.add('active');
+          const proof = ent.target.dataset.proof;
+          if(proofEl && proof && proofEl.textContent !== proof){
+            gsap.to(proofEl, {opacity:0, duration:0.15, onComplete:()=>{
+              proofEl.textContent = proof;
+              gsap.to(proofEl, {opacity:1, duration:0.25});
+            }});
+          }
+        }
+      });
+    }, {threshold:0.5, rootMargin:'-20% 0px -35% 0px'});
+    blocks.forEach(b=>dio.observe(b));
+  });
+
+  ScrollTrigger.refresh();
+}
+
+document.addEventListener('click', (ev)=>{
+  const deckCard = ev.target.closest('.deck-card');
+  if(deckCard){
+    const deckEl = deckCard.closest('.deck');
+    const group = THEME_GROUPS[+deckEl.dataset.group];
+    const cardIdx = +deckCard.dataset.idx, activeIdx = +deckEl.dataset.active;
+    if(cardIdx === activeIdx){ location.hash = '#/entry/'+deckCard.dataset.entry; }
+    else{ setActive(deckEl, group, cardIdx); }
+    return;
+  }
+  const prevBtn = ev.target.closest('.deck-prev');
+  if(prevBtn){
+    const deckEl = prevBtn.closest('.deck');
+    setActive(deckEl, THEME_GROUPS[+deckEl.dataset.group], +deckEl.dataset.active - 1);
+    return;
+  }
+  const nextBtn = ev.target.closest('.deck-next');
+  if(nextBtn){
+    const deckEl = nextBtn.closest('.deck');
+    setActive(deckEl, THEME_GROUPS[+deckEl.dataset.group], +deckEl.dataset.active + 1);
+    return;
+  }
+  const folio = ev.target.closest('.folio');
+  if(folio){ location.hash = '#/entry/'+folio.dataset.entry; return; }
+  const navEntry = ev.target.closest('.nav-btn[data-entry]');
+  if(navEntry){ location.hash = '#/entry/'+navEntry.dataset.entry; return; }
+  const home = ev.target.closest('[data-home]');
+  if(home){ location.hash = '#/'; return; }
+  const goto = ev.target.closest('[data-goto]');
+  if(goto){
+    const el = document.getElementById(goto.dataset.goto);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+});
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!prefersReducedMotion){
+  window.addEventListener('mousemove', (ev)=>{
+    const mx = (ev.clientX/window.innerWidth - 0.5);
+    const my = (ev.clientY/window.innerHeight - 0.5);
+    const depths = [22,30,16,26];
+    document.querySelectorAll('.orb-wrap').forEach((el,i)=>{
+      gsap.to(el, {x: mx*depths[i%4], y: my*depths[i%4], duration:1.1, ease:'power2.out', overwrite:'auto'});
+    });
+  });
+}
+
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
